@@ -5,7 +5,7 @@ allowed-tools: Bash(node:*)
 ---
 If a skill you already have (in your skill list) clearly fits, use it instead and skip the search.
 
-Otherwise search skill-automatch's offline catalog (no network) with 4 to 10 English keywords that describe the kind of work, based on the whole conversation, not only the last message:
+Otherwise search skill-automatch's offline catalog (no network) right away, before you look for files or ask the user anything. Use 3 to 6 English keywords for the kind of work and its output, based on the whole conversation, not the subject matter: "debugging root cause" rather than "payment page blank screen", "literature review research papers" rather than "sleep and memory studies".
 
 ```sh
 node "<this skill's base directory>/find.js" "<english keywords>"

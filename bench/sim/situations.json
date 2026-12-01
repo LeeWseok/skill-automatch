@@ -1,0 +1,182 @@
+{
+ "note": "Held-out simulation set written 2026-12-01 for LEE's cross-validation. Situations come from public skill leaderboards (claudeskills.info/best, mcp.directory/skills/leaderboard, skills.sh/trending) and Anthropic Economic Index task shares. None of these texts were used to tune skill-automatch.",
+ "situations": [
+  {"id": "slides", "name": "발표 슬라이드 만들기", "want": "slide|deck|presentation|pptx|ppt|keynote|slidev",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "다음 달 사내 워크숍에서 쓸 화면 자료 열두 장 정도 뽑아줘. 주제는 고객 이탈 줄이기야"},
+    {"lang": "en", "ctx": [], "p": "I'm presenting our Q3 roadmap to the board on Friday, can you put together something I can click through?"},
+    {"lang": "ko", "ctx": ["이번 학회에서 우리 연구 결과를 15분 동안 발표해야 해", "청중은 대부분 비전공자야"], "p": "그거 만들 수 있게 도와줘"}]},
+  {"id": "pdf", "name": "PDF 읽기·추출", "want": "pdf|markitdown|document extract|ocr",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "첨부한 정부 보고서 파일에서 표만 전부 뽑아서 정리해줘"},
+    {"lang": "ja", "ctx": [], "p": "このスキャンした請求書のファイルから金額と日付を抜き出して"},
+    {"lang": "en", "ctx": ["I have a 200-page vendor manual as a PDF", "I only care about the warranty terms"], "p": "Pull those parts out for me"}]},
+  {"id": "docx", "name": "Word 문서 작성", "want": "docx|word|document",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "결재 올릴 출장 보고서를 한글 말고 워드 파일로 만들어줘. 표랑 목차 들어가게"},
+    {"lang": "es", "ctx": [], "p": "Necesito un informe en formato Word con índice y tablas para enviar al cliente"},
+    {"lang": "ko", "ctx": ["다음 주까지 고객사에 제안서를 보내야 해", "회사 양식은 .docx야"], "p": "초안 파일로 만들어줘"}]},
+  {"id": "spreadsheet", "name": "엑셀·스프레드시트", "want": "xlsx|excel|spreadsheet|sheet|csv",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "가계부 엑셀 만들어줘. 월별 합계랑 항목별 비율이 자동으로 계산되게"},
+    {"lang": "zh", "ctx": [], "p": "帮我做一个库存表格，要有公式自动算出每个月的剩余数量"},
+    {"lang": "en", "ctx": ["We track 40 freelancers' hours in a shared CSV", "Payroll needs totals per person per week"], "p": "Can you turn that into a proper workbook with formulas?"}]},
+  {"id": "meeting", "name": "회의록 정리", "want": "meeting|minutes|notes|transcript|summar",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "방금 회의 녹취 텍스트 붙여넣을게. 결정사항이랑 할 일 담당자별로 정리해줘"},
+    {"lang": "de", "ctx": [], "p": "Hier ist das Transkript unseres Team-Calls. Fass bitte Entscheidungen und Aufgaben zusammen"},
+    {"lang": "ko", "ctx": ["매주 월요일 팀 회의를 해", "끝나면 항상 정리하는 게 일이야"], "p": "오늘 거 해줘, 내용은 이거야: 김대리 배포 일정 확인, 이과장 예산 재검토"}]},
+  {"id": "frontend", "name": "웹 랜딩페이지 만들기", "want": "frontend|landing|web design|ui|html|website|tailwind|react",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "우리 카페 소개하는 한 페이지짜리 홈페이지 만들어줘. 감성적으로"},
+    {"lang": "fr", "ctx": [], "p": "Crée une page d'accueil pour mon application de méditation, moderne et élégante"},
+    {"lang": "en", "ctx": ["We're launching a dev tool next week", "We need a page where people can join the waitlist"], "p": "build it"}]},
+  {"id": "uiux", "name": "UI/UX 개선", "want": "ui|ux|design|usability|accessib|style|polish",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "우리 앱 설정 화면이 너무 복잡하대. 사용자가 덜 헷갈리게 다시 배치해줘"},
+    {"lang": "ja", "ctx": [], "p": "このダッシュボード、見た目が古くさいので今っぽく整えてほしい"},
+    {"lang": "ko", "ctx": ["회원가입 단계에서 이탈률이 40%야", "입력 칸이 12개 있어"], "p": "화면을 어떻게 바꾸면 좋을지 실제로 고쳐줘"}]},
+  {"id": "image", "name": "이미지 생성", "want": "image|illustration|logo|thumbnail|banner|icon|art|visual|nano",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "블로그 대표 사진으로 쓸 그림 하나 만들어줘. 가을 숲속 캠핑 분위기로"},
+    {"lang": "es", "ctx": [], "p": "Hazme un logotipo para mi panadería artesanal"},
+    {"lang": "en", "ctx": ["My YouTube channel reviews budget gadgets", "Next video is about a $20 smartwatch"], "p": "I need the thumbnail for it"}]},
+  {"id": "video", "name": "영상 생성·편집", "want": "video|remotion|clip|edit|animation|motion",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "제품 소개용 30초짜리 짧은 영상 만들어줘. 자막도 넣어서"},
+    {"lang": "zh", "ctx": [], "p": "把这几段素材剪成一个一分钟的宣传片，加上背景音乐"},
+    {"lang": "ko", "ctx": ["인스타 릴스로 신메뉴를 홍보하려고 해", "사진은 다섯 장 있어"], "p": "이걸로 움직이는 거 만들어줘"}]},
+  {"id": "diagram", "name": "다이어그램·구조도", "want": "diagram|mermaid|drawio|architecture|flowchart|chart|visuali|svg",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "우리 서비스 서버들이 어떻게 연결돼 있는지 그림으로 그려줘. API, DB, 캐시, 큐 있어"},
+    {"lang": "en", "ctx": [], "p": "Sketch the approval flow for expense reports so new hires get it at a glance"},
+    {"lang": "de", "ctx": ["Wir migrieren von einem Monolithen zu Microservices", "Es gibt sechs Dienste"], "p": "Zeichne mir das bitte auf"}]},
+  {"id": "codereview", "name": "코드 리뷰", "want": "review|code quality|lint|audit|best practice",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "후배가 올린 변경사항인데 머지해도 될지 꼼꼼하게 봐줘"},
+    {"lang": "ja", "ctx": [], "p": "このプルリクエスト、マージする前に問題がないかチェックしてくれる？"},
+    {"lang": "en", "ctx": ["A contractor wrote our billing module", "We don't fully trust the quality"], "p": "Go through it and tell me what's wrong"}]},
+  {"id": "debug", "name": "버그 원인 찾기", "want": "debug|troubleshoot|root cause|diagnos|error|bug|incident",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "배포하고 나서 가끔 결제 페이지가 하얗게 나와. 왜 그런지 찾아줘"},
+    {"lang": "es", "ctx": [], "p": "Mi aplicación se cuelga a veces al subir fotos grandes y no sé por qué"},
+    {"lang": "ko", "ctx": ["어제부터 로그인 API 응답이 10초씩 걸려", "코드는 안 바꿨어"], "p": "원인 좀 같이 파보자"}]},
+  {"id": "tdd", "name": "테스트 먼저 작성", "want": "tdd|test|red.green|unit test|coverage",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "할인 계산 로직을 새로 짜려는데, 기대 결과를 먼저 코드로 박아두고 시작하자"},
+    {"lang": "fr", "ctx": [], "p": "Avant de corriger ce bug, je veux un test qui le reproduit"},
+    {"lang": "en", "ctx": ["This parser has no safety net at all", "I'm about to rewrite half of it"], "p": "Set things up so I'll know if I break something"}]},
+  {"id": "e2e", "name": "브라우저 자동 테스트", "want": "playwright|browser|e2e|end-to-end|webapp test|cypress|selenium",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "회원가입부터 결제까지 실제 브라우저로 자동으로 눌러보는 검사 만들어줘"},
+    {"lang": "en", "ctx": [], "p": "Every release someone manually clicks through checkout. Automate that"},
+    {"lang": "ja", "ctx": ["ログイン画面をリニューアルした", "Chrome と Safari で動くか心配"], "p": "自動で確認できるようにして"}]},
+  {"id": "refactor", "name": "리팩터링", "want": "refactor|clean code|restructur|simplif|technical debt",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "이 파일이 3000줄이야. 동작은 그대로 두고 읽기 쉽게 쪼개줘"},
+    {"lang": "zh", "ctx": [], "p": "这段代码太乱了，功能不变，帮我整理得清楚一点"},
+    {"lang": "ko", "ctx": ["5년 된 레거시 코드야", "함수 하나가 400줄이고 전역변수 투성이야"], "p": "단계별로 정리해 나가자"}]},
+  {"id": "git", "name": "커밋·PR 작성", "want": "commit|pull request|pr |git|changelog",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "오늘 고친 것들 깔끔하게 나눠서 저장소에 올려줘. 설명도 잘 써서"},
+    {"lang": "en", "ctx": [], "p": "Write up a pull request for these changes that reviewers will actually read"},
+    {"lang": "de", "ctx": ["Ich habe drei Bugs behoben und ein Feature eingebaut", "Alles liegt noch ungespeichert im Arbeitsverzeichnis"], "p": "Mach daraus saubere Commits"}]},
+  {"id": "database", "name": "DB 설계·쿼리", "want": "sql|database|postgres|mysql|schema|query|orm|prisma|supabase",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "예약 시스템 만들려는데 테이블 구조부터 잡아줘. 방, 손님, 예약, 결제가 있어"},
+    {"lang": "es", "ctx": [], "p": "Necesito sacar los clientes que no compran desde hace 90 días de nuestra base de datos"},
+    {"lang": "ko", "ctx": ["주문 목록 페이지가 너무 느려", "주문이 2천만 건이야"], "p": "데이터 꺼내는 부분 빠르게 바꿔줘"}]},
+  {"id": "deploy", "name": "배포·인프라", "want": "deploy|vercel|docker|kubernetes|ci|cd|aws|cloud|devops|wrangler",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "만든 웹앱을 인터넷에 올려서 친구들이 접속할 수 있게 해줘"},
+    {"lang": "en", "ctx": [], "p": "Set it up so every push to main goes live automatically"},
+    {"lang": "ja", "ctx": ["Node のAPIサーバーを作った", "今は自分のPCでしか動かない"], "p": "本番環境で動かせるようにして"}]},
+  {"id": "security", "name": "보안 점검", "want": "security|vulnerab|owasp|audit|pentest|secret|harden",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "외부에 공개하기 전에 우리 API가 뚫릴 데가 없는지 점검해줘"},
+    {"lang": "fr", "ctx": [], "p": "Vérifie si notre formulaire de connexion peut être piraté"},
+    {"lang": "en", "ctx": ["We're about to go through SOC 2", "Auditors will look at our codebase"], "p": "Find what they'd flag before they do"}]},
+  {"id": "perf", "name": "성능 개선", "want": "performance|optimi|latency|speed|profil|lighthouse|web vitals",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "우리 쇼핑몰 첫 화면 뜨는 데 6초 걸려. 빠르게 만들어줘"},
+    {"lang": "zh", "ctx": [], "p": "这个接口每秒只能处理50个请求，帮我提高吞吐量"},
+    {"lang": "ko", "ctx": ["모바일에서 스크롤하면 버벅여", "리스트 항목이 만 개야"], "p": "부드럽게 해줘"}]},
+  {"id": "dataviz", "name": "데이터 분석·차트", "want": "chart|visuali|plot|graph|dashboard|data analy|dataviz|pandas",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "지난 1년 매출 데이터야. 어떤 상품이 잘 팔렸는지 한눈에 보이게 해줘"},
+    {"lang": "de", "ctx": [], "p": "Ich habe Umfragedaten von 500 Leuten. Zeig mir die wichtigsten Muster"},
+    {"lang": "en", "ctx": ["Here's our signup funnel export", "Marketing keeps asking where people drop off"], "p": "Make it obvious for them"}]},
+  {"id": "research", "name": "논문·자료 조사", "want": "research|paper|literature|academic|arxiv|scholar|citation|deep research",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "수면과 기억력 관계에 대한 최근 연구들 찾아서 무엇이 밝혀졌는지 정리해줘"},
+    {"lang": "es", "ctx": [], "p": "Busca estudios recientes sobre el teletrabajo y la productividad y resume las conclusiones"},
+    {"lang": "ko", "ctx": ["석사 논문 주제를 정하는 중이야", "LLM 환각 줄이는 방법 쪽이 관심 있어"], "p": "지금까지 어떤 연구가 있었는지 쭉 훑어줘"}]},
+  {"id": "seo", "name": "마케팅 문구·SEO", "want": "seo|marketing|copywriting|copy|ad|landing|conversion|brand",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "우리 블로그 글이 검색에 안 걸려. 사람들이 더 찾아오게 손봐줘"},
+    {"lang": "ja", "ctx": [], "p": "新商品の広告コピーを何パターンか考えて"},
+    {"lang": "en", "ctx": ["Our pricing page gets traffic but few signups", "Bounce rate is 80%"], "p": "Rewrite it so more people convert"}]},
+  {"id": "outreach", "name": "영업 메일·콜드메일", "want": "email|outreach|cold|sales|lead|prospect",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "처음 연락하는 잠재 고객사 담당자한테 보낼 소개 메일 써줘. 답장 오게"},
+    {"lang": "fr", "ctx": [], "p": "Écris un e-mail de prospection pour proposer nos services de traduction à des PME"},
+    {"lang": "en", "ctx": ["We sell inventory software to restaurants", "I have a list of 200 restaurant owners"], "p": "Draft the first message and two follow-ups"}]},
+  {"id": "resume", "name": "이력서·자기소개서", "want": "resume|cv|cover letter|career|job|interview",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "이 채용공고에 맞춰서 내 경력 정리한 거 고쳐줘"},
+    {"lang": "zh", "ctx": [], "p": "帮我把简历改得更适合申请产品经理的职位"},
+    {"lang": "ko", "ctx": ["10년 동안 영업만 했어", "이제 데이터 분석가로 옮기고 싶어"], "p": "지원서류 좀 손봐줘"}]},
+  {"id": "prd", "name": "기획서·PRD", "want": "prd|product requirement|spec|product manag|roadmap|user stor",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "개발팀한테 넘길 새 기능 요구사항 문서 써줘. 알림 설정 기능이야"},
+    {"lang": "en", "ctx": [], "p": "Turn my rough notes about a referral program into a spec engineers can build from"},
+    {"lang": "de", "ctx": ["Wir wollen eine Abo-Funktion in unsere App einbauen", "Das Team braucht klare Anforderungen"], "p": "Schreib das bitte auf"}]},
+  {"id": "trading", "name": "주식·투자 분석", "want": "stock|trading|invest|financ|backtest|portfolio|market",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "삼성전자랑 SK하이닉스 중에 뭐가 더 나은지 재무랑 차트 보고 따져줘"},
+    {"lang": "en", "ctx": [], "p": "Test whether buying the S&P when RSI drops below 30 would have beaten holding since 2010"},
+    {"lang": "ja", "ctx": ["新NISAで積立を始めたい", "リスクは中くらいでいい"], "p": "配分を考えて"}]},
+  {"id": "youtube", "name": "유튜브 영상 요약", "want": "youtube|transcript|video summar|subtitle",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "이 영상 보기엔 너무 길어. 핵심만 알려줘 https://www.youtube.com/watch?v=dQw4w9WgXcQ"},
+    {"lang": "es", "ctx": [], "p": "Resúmeme esta charla: https://youtu.be/8jPQjjsBbIc"},
+    {"lang": "ko", "ctx": ["이 강연 링크 저장해둔 거야 https://youtu.be/arj7oStGLkU", "1시간 넘어"], "p": "출근길에 읽게 정리해줘"}]},
+  {"id": "scraping", "name": "웹 데이터 수집", "want": "scrap|crawl|extract|browser|web data|firecrawl",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "경쟁사 쇼핑몰 상품 가격을 매일 모아서 표로 만들고 싶어"},
+    {"lang": "zh", "ctx": [], "p": "帮我把这个网站上所有的招聘信息抓下来"},
+    {"lang": "en", "ctx": ["There's a public directory of 3,000 clinics", "Each page has the address and phone number"], "p": "Get all of that into a spreadsheet"}]},
+  {"id": "mcp", "name": "MCP 서버·연동 만들기", "want": "mcp|model context protocol|server|integration|tool",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "Claude가 우리 회사 사내 위키를 직접 검색할 수 있게 연결 도구 만들어줘"},
+    {"lang": "en", "ctx": [], "p": "Build an MCP server that exposes our ticketing system to the agent"},
+    {"lang": "fr", "ctx": ["Notre CRM a une API REST", "On veut que l'assistant puisse créer des contacts"], "p": "Construis le connecteur"}]},
+  {"id": "debate", "name": "여러 관점 토론(arena)", "want": "debate|council|perspective|persona|devil|panel|roundtable|multi-agent|deliberat|arena|red team",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "사무실 이전할지 말지, 찬성하는 쪽이랑 반대하는 쪽이 서로 따져보게 해서 결론 내줘"},
+    {"lang": "ja", "ctx": [], "p": "この事業アイデアを、投資家と顧客と競合の立場からそれぞれ批判させてみて"},
+    {"lang": "en", "ctx": ["We're choosing between Rust and Go for the new service", "The team is split"], "p": "Have them argue it out properly"}]},
+  {"id": "legal", "name": "계약서·법률 검토", "want": "contract|legal|law|clause|nda|agreement|terms|compliance",
+   "convs": [
+    {"lang": "ko", "ctx": [], "p": "프리랜서 용역 계약서 받았는데 사인하기 전에 조심할 부분 있는지 봐줘"},
+    {"lang": "de", "ctx": [], "p": "Prüf bitte diesen Mietvertrag auf Klauseln, die für mich nachteilig sind"},
+    {"lang": "en", "ctx": ["A partner sent us an NDA", "Legal is on vacation"], "p": "Flag anything risky in it"}]}
+ ],
+ "negatives": [
+  {"lang": "ko", "ctx": [], "p": "오늘 날씨 진짜 좋다"},
+  {"lang": "ko", "ctx": [], "p": "ㅋㅋㅋ 그거 웃기네"},
+  {"lang": "ko", "ctx": [], "p": "서울에서 부산까지 몇 km야?"},
+  {"lang": "ko", "ctx": [], "p": "아까 설명한 거 한 줄로 요약해줄래?"},
+  {"lang": "en", "ctx": [], "p": "Good morning! How's it going?"},
+  {"lang": "en", "ctx": [], "p": "What's the capital of Australia?"},
+  {"lang": "en", "ctx": [], "p": "Perfect, thanks a ton"},
+  {"lang": "ja", "ctx": [], "p": "ありがとう、助かったよ"},
+  {"lang": "es", "ctx": [], "p": "¿Cuántos días tiene febrero este año?"},
+  {"lang": "zh", "ctx": [], "p": "哈哈，你真有意思"},
+  {"lang": "de", "ctx": [], "p": "Alles klar, danke dir!"},
+  {"lang": "fr", "ctx": [], "p": "Je suis fatigué aujourd'hui"},
+  {"lang": "ko", "ctx": ["점심 메뉴 추천해줘", "김치찌개 어때?"], "p": "좋아 그걸로 할게"},
+  {"lang": "en", "ctx": ["What's a good name for a cat?", "How about Mochi?"], "p": "Love it, going with that"},
+  {"lang": "ko", "ctx": ["2 더하기 2는?", "4야"], "p": "그럼 4 곱하기 4는?"}
+ ]
+}

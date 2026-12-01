@@ -26,7 +26,16 @@ function main() {
     const cur = best.get(key);
     if (!cur || r.stars > cur.stars) best.set(key, r);
   }
-  const skills = [...best.values()].sort((a, b) => b.stars - a.stars);
+  // Translated copies of one skill in the same repo (same name, other language): keep the one whose
+  // description is most Latin-script, since search keywords are English.
+  const latin = (t) => (t.match(/[\x20-\x7e]/g) || []).length / Math.max(1, t.length);
+  const perRepo = new Map();
+  for (const r of best.values()) {
+    const k = `${r.repo}|${r.name}`.toLowerCase();
+    const cur = perRepo.get(k);
+    if (!cur || latin(r.description) > latin(cur.description)) perRepo.set(k, r);
+  }
+  const skills = [...perRepo.values()].sort((a, b) => b.stars - a.stars);
   const docs = skills.map((s) => ({ fields: [[s.name.replace(/[-_:]/g, ' '), 3], [s.description, 2], [s.headings || '', 1]] }));
   const index = buildIndex(docs);
 
