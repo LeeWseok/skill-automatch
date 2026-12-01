@@ -2,5 +2,5 @@
   "id": "data-csv",
   "category": "data",
   "prompt": "Using sales.csv in this folder, which region had the highest total revenue in Q2 2026 (April to June), and what was that total? Give the region and the number.",
-  "check": { "type": "contains-all", "values": ["West", "4,?146"] }
+  "check": { "type": "contains-all", "values": ["West|서부", "4,?146"] }
 }
