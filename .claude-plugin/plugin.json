@@ -1,6 +1,6 @@
 {
   "name": "skill-automatch",
-  "version": "0.1.0",
+  "version": "0.3.2",
   "description": "Matches skills to the conversation: suggests installed or public GitHub skills that fit the current task, and applies whitelisted efficiency rules that fit the session's purpose. Never installs anything.",
   "license": "MIT",
   "keywords": [
