@@ -18,7 +18,8 @@ function main() {
   const best = new Map();
   // Skills under a dot folder (.claude/, .agents/, .cursor/ ...) are usually a project's own tooling
   // or mirrored copies for other agents, not skills meant for reuse.
-  for (const r of rows.filter((x) => !/(^|\/)\.[^/]+\//.test(x.path))) {
+  // Test fixtures and examples inside a repo are not skills meant for use.
+  for (const r of rows.filter((x) => !/(^|\/)\.[^/]+\//.test(x.path) && !/(^|\/)(tests?|fixtures?|__tests__|testdata)\//i.test(x.path))) {
     const key = `${r.name.toLowerCase()}|${r.description.toLowerCase().slice(0, 200)}`;
     const cur = best.get(key);
     if (!cur || r.stars > cur.stars) best.set(key, r);
