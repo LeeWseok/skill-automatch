@@ -1,0 +1,6 @@
+{
+  "id": "coding-fix-bug",
+  "category": "coding",
+  "prompt": "The tests in this folder fail. Find and fix the bug in cart.js so that `node --test` passes. Do not change the tests.",
+  "check": { "type": "node-test" }
+}

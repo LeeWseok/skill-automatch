@@ -1,0 +1,6 @@
+{
+  "id": "coding-add-option",
+  "category": "coding",
+  "prompt": "Add a `maxLength` option to slugify in slugify.js: slugify(text, { maxLength }) must return at most maxLength characters, cutting at a hyphen boundary when one exists so no word is split, and never ending with a hyphen. Keep the current behaviour when the option is not given, and add a test for the new option.",
+  "check": { "type": "node-test", "hidden": "hidden" }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "writing-email",
+  "category": "writing",
+  "prompt": "Draft a short announcement email to my team: starting next week, the weekly meeting moves from Monday to Tuesday at 10:00. Keep it under 150 words.",
+  "check": { "type": "contains-all", "values": ["Tuesday", "10"], "max_words": 150 }
+}
