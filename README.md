@@ -1,0 +1,102 @@
+# room-router
+
+A Claude Code plugin that works out what a session (a "room") is for from its first prompts, then applies one or two whitelisted efficiency rules for the rest of that session. You never type a slash command to turn them on.
+
+- **Coding** room: a short "lean code" rule (smallest complete change, no speculative code).
+- **Data** room: lean code plus "results first".
+- **Research** room: "concise replies" (answer first, no filler, every fact kept).
+- **Writing** and **general** rooms: nothing. Brevity rules conflict with long-form writing, and a wrong rule costs more than no rule.
+
+Status: MVP. No efficiency numbers are claimed yet; see [Measurement](#measurement).
+
+## Install
+
+Requires Node.js 18 or newer on `PATH` (macOS, Linux or Windows).
+
+```sh
+claude plugin marketplace add <owner>/room-router
+claude plugin install room-router@room-router
+```
+
+To try it without installing: `claude --plugin-dir /path/to/room-router`.
+
+## How it works
+
+1. On every prompt, a `UserPromptSubmit` hook runs `scripts/on-prompt.js`.
+2. The first prompt is classified by keyword rules (English and Korean) into `coding`, `data`, `research`, `writing` or `general`. If it is ambiguous (for example "hi"), the room stays `general` and the 2nd and 3rd prompts are tried again. After the 3rd prompt the room is fixed.
+3. The chosen rules are injected once in full (at most 300 estimated tokens), then as a one-line reminder of about 20 tokens on each later prompt. After the conversation is compacted, a `SessionStart` hook injects the full rules again.
+4. If the original project behind a rule is already installed, room-router uses it instead of its own card:
+   - installed and enabled as a plugin (it injects itself): room-router injects nothing for that rule;
+   - installed as a skill: room-router injects one line telling Claude to use that skill;
+   - not installed: room-router injects its own short card.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `/room` | Shows the category, active rules, how they are applied and their token cost |
+| `/room set <category>` | Changes the category |
+| `/room add <rule>` / `/room remove <rule>` | Adds or removes a whitelisted rule (at most 2) |
+| `/room off` / `/room on` | Turns room-router off or on for this session |
+| `/room reset` | Classifies the session again from the next prompt |
+| `/match [what you need]` | Picks the installed skill that best fits and uses it for this session. If none fits, it offers an external search (`npx skills find`) and shows the results as unverified suggestions. It never installs anything. |
+
+Both commands are handled inside the hook, so they need no permission prompt. With other plugins installed the commands may appear as `/room-router:room` and `/room-router:match`.
+
+### Settings
+
+Optional `config.json` in the plugin data folder (`~/.claude/plugins/data/<plugin id>/`):
+
+```json
+{ "budget_tokens": 300, "max_skills": 2, "retry_until_prompt": 3, "full_every_n_turns": 0, "enabled_default": true }
+```
+
+## Safety and privacy
+
+- **Fail-open.** Every hook path exits 0, and the hooks have short timeouts (8 s and 3 s, with an internal deadline below that). If Node is missing or a hook fails or times out, your prompt goes through unchanged. Exit code 2, the only code that blocks a prompt, is never used.
+- **No prompt storage.** The per-session profile (`sessions/<session id>.json` in the plugin data folder) holds only the category label, the active rule ids and counters. Profiles older than 30 days are deleted.
+- **No network, no `eval`, no external commands in the hooks.** They read Claude Code's own plugin and skill files to detect what is installed, and write only to the plugin data folder.
+- **Whitelist only.** Only rules in `whitelist.json` are applied automatically. External skills are suggested, never installed. Upstream projects are pinned to a reviewed commit hash, not a branch.
+
+## Measurement
+
+`bench/run.js` runs the same tasks under three arms and compares them from the session results:
+
+- `off`: no plugin;
+- `card`: room-router with its own cards;
+- `original`: the original upstream plugin alone (only for rules that have one).
+
+It records input, output and cache tokens, cost, lines changed (`git diff --numstat`), time, and a pass/fail quality check per task (hidden acceptance tests for coding tasks, required facts for the others). Run order is shuffled, and each task and arm is repeated (3 times by default). Results are reported as median and range.
+
+```sh
+node bench/run.js                      # dry run: shows the plan
+node bench/run.js --yes --model sonnet --reps 3 \
+  --original lean-code=/path/to/ponytail --original concise=/path/to/caveman
+node bench/summarize.js bench/results/<stamp>.jsonl
+```
+
+Disable any globally enabled efficiency plugins while benchmarking; the script warns if it finds one. The five tasks are two coding tasks, one data task, one research task and one writing task. The writing task is a control: room-router injects nothing there, so it should show no change.
+
+**Results:** none published yet. Only numbers measured with this script, together with the model, date and repetition count, will be added here.
+
+## Limits
+
+- Keyword rules miss rooms that are described in unusual words. The classifier's own test set (`test/fixtures/labeled-prompts.json`) was used while writing the rules, so its score there is not an accuracy estimate.
+- A room's category is fixed after the 3rd prompt. Purpose changes later in the conversation are not detected yet.
+- An original plugin that injects itself applies to every session, including writing rooms. room-router cannot turn another plugin off per session; `/room` only reports it.
+- Token counts are estimates (about 4 ASCII characters or 1 non-ASCII character per token).
+
+## Development
+
+```sh
+npm test            # unit and hook smoke tests, no network
+claude plugin validate .
+```
+
+Design notes and the decisions behind them are in [docs/DESIGN.md](docs/DESIGN.md).
+
+Built with Claude Code. The design decisions, review and measurements are by the maintainer; the commits record who did what.
+
+## License
+
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
