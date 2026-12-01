@@ -39,6 +39,15 @@ Some skills make a task possible or its result better, rather than cheaper: buil
 
 Catalog entries are read by a person before they are added: license, the scripts they run, whether they install programs or send data to outside services, pinned to a commit. Skills that send your data to a paid outside API are left out. Turn the tips off for a session with `/room cap off`.
 
+### Public skill suggestions (v3)
+
+When neither a reviewed capability skill nor an installed skill fits, room-router searches an offline index of public skills (`catalog/index.json.gz`) and may show you one suggestion. The notice is for you only; Claude never sees it and nothing is installed.
+
+- **How the index was built (2026-12-01):** GitHub search for skill repositories with 100 or more stars (topics such as `agent-skills` and `claude-skills`, plus README mentions of `SKILL.md`), kept if they have a license and were pushed in the last 12 months. 4,724 repositories were kept; 3,805 of them contained `SKILL.md` files. Each file's name, description and headings were read as text (never run) and pinned to the commit that was read. Copies of the same skill were merged into the most-starred one, and skills in dot folders (`.claude/`, `.cursor/` …) were left out: 60,297 skills remain.
+- **Matching:** keyword scoring (BM25) over the skill's name, description and headings. Korean words in your prompt are mapped to English search terms. A suggestion needs at least two matching terms and a score above a threshold set from labeled example prompts (`tools/catalog/calibrate.js`). On its 25 examples, 14 of 15 prompts that should get a suggestion got one and none of the 10 that should not did. These examples were used to set the threshold, so this is not an accuracy estimate.
+- **Limits:** at most one suggestion per prompt and five per session. Suggested skills are not reviewed by room-router; the notice says so and links to the exact commit. With the index loaded, the hook took about 0.4 s per prompt on a cloud Linux machine.
+- Turn suggestions off with `"public_suggestions": false` in `config.json`. Maintainers rebuild the index with `tools/catalog/crawl.js`, `build-index.js` and `calibrate.js`.
+
 ### Commands
 
 | Command | What it does |
@@ -58,7 +67,7 @@ Both commands are handled inside the hook, so they need no permission prompt. Wi
 Optional `config.json` in the plugin data folder (`~/.claude/plugins/data/<plugin id>/`):
 
 ```json
-{ "budget_tokens": 300, "max_skills": 2, "retry_until_prompt": 3, "full_every_n_turns": 0, "enabled_default": true, "capabilities": true }
+{ "budget_tokens": 300, "max_skills": 2, "retry_until_prompt": 3, "full_every_n_turns": 0, "enabled_default": true, "capabilities": true, "public_suggestions": true }
 ```
 
 ## Safety and privacy

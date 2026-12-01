@@ -7,3 +7,9 @@ node_modules/
 .env
 .env.*
 .DS_Store
+catalog/*.tmp
+catalog/*.done
+catalog/*.discovered.json
+catalog/skills.jsonl
+catalog/catalog.json
+catalog/skills.repos.json

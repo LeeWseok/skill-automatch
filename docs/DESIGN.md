@@ -434,3 +434,14 @@ LEE가 정한 우선순위다. MVP는 이 순서로 확장할 수 있게 자리�
   - ponytail 실측 (JetBrains): https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
   - Anthropic 소비자 약관: https://www.anthropic.com/legal/consumer-terms
   - 저장소 가로채기 공격 관련 논문: https://arxiv.org/pdf/2603.16572
+
+## 10. v3: GitHub 공개 스킬 카탈로그로 대화에 맞는 스킬 추천 (LEE 승인, 구현됨)
+
+- LEE 결정: 품질 향상 측정은 목표가 아님. 대화 키워드·문맥에 맞는 스킬을 자동 적용하거나 추천. 대상은 GitHub에서 별 100개 이상 저장소.
+- 수집(`tools/catalog/crawl.js`, 관리자만 실행, 훅과 무관): 주제·README 검색 → 라이선스 있고 12개월 내 push된 저장소 4,724개 → SKILL.md가 있는 3,805개에서 이름·설명·제목만 텍스트로 읽고 커밋 고정. 실행하지 않음.
+- 색인(`build-index.js`): 같은 스킬 복사본은 별이 가장 많은 쪽으로 합침, 점(.) 폴더 안 스킬 제외 → 60,297개. BM25 색인을 gzip으로 저장(`catalog/index.json.gz`, 11.0MB). 사람이 읽는 `catalog.json`(스킬별 키워드 10개)은 재생성 가능하므로 저장소에 넣지 않음.
+- 매칭 순서: 검토된 기능 스킬(capabilities.json) → 설치된 스킬(Claude에게 한 줄 힌트) → 공개 카탈로그(사용자에게만 보이는 안내, 한 프롬프트에 1개, 세션당 5개). 자동 설치·자동 주입 없음.
+- 기준점(`calibrate.js`): 라벨 붙인 예시 25개 중 추천이 나오면 안 되는 10개의 최고점 + 0.5 → min_score 21.4. 추천이 나와야 하는 15개 중 14개 추천(놓친 것: "보안 취약점 리뷰해줘" 18.2점). 기준을 맞추는 데 쓴 예시라 정확도 추정치가 아님.
+- 예: "찬반 토론으로 여러 관점 비교해서 결론 내줘" → Council(danielmiessler/LifeOS), "두 입장으로 토론" → ai-meeting-room, 유튜브 요약 → 검토된 youtube-transcript 안내.
+- 훅 시간: 색인 포함 프롬프트당 약 0.4초(클라우드 리눅스).
+- 다음 후보: 로컬 임베딩으로 문맥 매칭, 추천 스킬 자동 검토.

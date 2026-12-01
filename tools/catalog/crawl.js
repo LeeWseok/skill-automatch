@@ -126,35 +126,61 @@ async function skillsOf(r, a, tmp) {
     }
     return { sha, skills };
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    try {
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 500 });
+    } catch (_) {
+      /* a leftover temp dir must not stop the crawl */
+    }
   }
 }
 
 async function main() {
   const a = parseArgs(process.argv.slice(2));
-  process.stderr.write(`discovering repos with >= ${a.minStars} stars\n`);
-  const found = await discover(a);
+  // Discovery takes a while (search API rate limits), so its result is cached next to the output.
+  const cache = a.out.replace(/\.jsonl$/, '.discovered.json');
+  let found;
+  if (fs.existsSync(cache) && JSON.parse(fs.readFileSync(cache, 'utf8')).min_stars === a.minStars) {
+    found = JSON.parse(fs.readFileSync(cache, 'utf8')).repos;
+    process.stderr.write(`using cached discovery: ${found.length} repos\n`);
+  } else {
+    process.stderr.write(`discovering repos with >= ${a.minStars} stars\n`);
+    found = await discover(a);
+    fs.mkdirSync(path.dirname(cache), { recursive: true });
+    fs.writeFileSync(cache, JSON.stringify({ min_stars: a.minStars, at: new Date().toISOString(), repos: found }));
+  }
   const repos = found.filter((r) => keep(r, a)).sort((x, y) => y.stars - x.stars).slice(0, a.maxRepos);
   process.stderr.write(`${found.length} repos found, ${repos.length} kept (license, pushed in ${a.months} months)\n`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-crawl-'));
   fs.mkdirSync(path.dirname(a.out), { recursive: true });
+  // Resume: repos already in the partial output are skipped.
   const outTmp = `${a.out}.tmp`;
-  fs.writeFileSync(outTmp, '');
+  const done = new Set();
+  if (fs.existsSync(outTmp)) {
+    for (const l of fs.readFileSync(outTmp, 'utf8').split('\n')) if (l) done.add(JSON.parse(l).repo);
+  } else {
+    fs.writeFileSync(outTmp, '');
+  }
+  const doneList = `${a.out}.done`;
+  if (fs.existsSync(doneList)) for (const l of fs.readFileSync(doneList, 'utf8').split('\n')) if (l) done.add(l);
+  const todo = repos.filter((r) => !done.has(r.repo));
+  process.stderr.write(`${done.size} repos already done, ${todo.length} to go\n`);
   let next = 0;
   let total = 0;
   const reposOut = [];
   async function worker() {
-    while (next < repos.length) {
-      const r = repos[next++];
+    while (next < todo.length) {
+      const r = todo[next++];
       const res = await skillsOf(r, a, tmp);
       reposOut.push({ ...r, sha: res.sha || null, skills: res.skills ? res.skills.length : 0, error: res.error || null });
       for (const s of res.skills || []) fs.appendFileSync(outTmp, JSON.stringify(s) + '\n');
       total += (res.skills || []).length;
-      process.stderr.write(`[${reposOut.length}/${repos.length}] ${r.repo} (${r.stars}): ${res.error || `${(res.skills || []).length} skills`}\n`);
+      fs.appendFileSync(doneList, r.repo + '\n');
+      process.stderr.write(`[${reposOut.length}/${todo.length}] ${r.repo} (${r.stars}): ${res.error || `${(res.skills || []).length} skills`}\n`);
     }
   }
   await Promise.all(Array.from({ length: a.concurrency }, worker));
   fs.renameSync(outTmp, a.out);
+  fs.rmSync(doneList, { force: true });
   fs.writeFileSync(a.out.replace(/\.jsonl$/, '.repos.json'), JSON.stringify({ built: new Date().toISOString(), min_stars: a.minStars, months: a.months, repos: reposOut.sort((x, y) => y.stars - x.stars) }, null, 1));
   fs.rmSync(tmp, { recursive: true, force: true });
   process.stderr.write(`done: ${total} skills from ${reposOut.filter((r) => r.skills).length} repos -> ${a.out}\n`);

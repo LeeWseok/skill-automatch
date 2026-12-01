@@ -3,6 +3,7 @@
 // over a compact inverted index. Standard library only.
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const STOP = new Set(
   ('a an the and or but if then else for to of in on at by with from as is are was were be been being it its this that these those ' +
@@ -99,4 +100,15 @@ function search(index, qterms, k = 5, k1 = 1.2, b = 0.75) {
     .slice(0, k);
 }
 
-module.exports = { terms, queryTerms, buildIndex, search, stem };
+// The shipped catalog index is gzipped (catalog/index.json.gz); a plain index.json is the fallback.
+function readIndex(dir) {
+  const gz = path.join(dir, 'index.json.gz');
+  if (fs.existsSync(gz)) return JSON.parse(zlib.gunzipSync(fs.readFileSync(gz)).toString('utf8'));
+  return JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+}
+
+function writeIndex(dir, ix) {
+  fs.writeFileSync(path.join(dir, 'index.json.gz'), zlib.gzipSync(JSON.stringify(ix), { level: 9 }));
+}
+
+module.exports = { terms, queryTerms, buildIndex, search, stem, readIndex, writeIndex };

@@ -2,12 +2,12 @@
 'use strict';
 // Turns catalog/skills.jsonl (from crawl.js) into:
 //   catalog/catalog.json  readable catalog: one entry per skill with its keywords
-//   catalog/index.json    compact BM25 index the hook loads (no network at run time)
+//   catalog/index.json.gz compact BM25 index the hook loads (gzipped) (no network at run time)
 //
 //   node tools/catalog/build-index.js [catalog/skills.jsonl]
 const fs = require('fs');
 const path = require('path');
-const { terms, buildIndex } = require('../../scripts/lib/bm25');
+const { terms, buildIndex, writeIndex } = require('../../scripts/lib/bm25');
 
 const DIR = path.join(__dirname, '..', '..', 'catalog');
 
@@ -47,8 +47,8 @@ function main() {
 
   const meta = skills.map((s) => [s.name, s.repo, s.path, s.sha.slice(0, 12), s.stars, s.license, s.description.slice(0, 160)]);
   fs.writeFileSync(path.join(DIR, 'catalog.json'), JSON.stringify({ built: new Date().toISOString(), source_rows: rows.length, skills: catalog }, null, 1));
-  fs.writeFileSync(path.join(DIR, 'index.json'), JSON.stringify({ v: 1, built: new Date().toISOString(), meta, n: index.n, avgdl: index.avgdl, dl: index.dl, post: index.post }));
-  const size = fs.statSync(path.join(DIR, 'index.json')).size;
+  writeIndex(DIR, { v: 1, built: new Date().toISOString(), meta, n: index.n, avgdl: index.avgdl, dl: index.dl, post: index.post });
+  const size = fs.statSync(path.join(DIR, 'index.json.gz')).size;
   console.log(`${rows.length} rows -> ${skills.length} unique skills; index ${(size / 1e6).toFixed(1)} MB`);
 }
 

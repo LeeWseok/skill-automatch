@@ -1,10 +1,10 @@
 'use strict';
 // v3: match the prompt against (a) the skills already installed and (b) a catalog of public skills
-// built offline from GitHub (catalog/index.json). Installed matches get a one-line hint to Claude;
+// built offline from GitHub (catalog/index.json.gz). Installed matches get a one-line hint to Claude;
 // catalog matches are only shown to the user as unreviewed suggestions. Nothing is installed.
 const fs = require('fs');
 const path = require('path');
-const { queryTerms, buildIndex, search } = require('./bm25');
+const { queryTerms, buildIndex, search, readIndex } = require('./bm25');
 const { listSkills } = require('./installed');
 
 const MIN_HITS = 2; // distinct query terms that must appear in the skill's text
@@ -17,7 +17,7 @@ let CATALOG;
 function catalog(root) {
   if (CATALOG === undefined) {
     try {
-      CATALOG = JSON.parse(fs.readFileSync(path.join(root, 'catalog', 'index.json'), 'utf8'));
+      CATALOG = readIndex(path.join(root, 'catalog'));
     } catch (_) {
       CATALOG = null;
     }
