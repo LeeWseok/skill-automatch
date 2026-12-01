@@ -8,7 +8,7 @@ const { resolveSkills, fullText, reminderText } = require('./whitelist');
 const { estimateTokens } = require('./tokens');
 const profiles = require('./profile');
 
-const CMD_RE = /^\/(?:room-router:)?(room|match)(?:\s+([\s\S]*))?$/i;
+const CMD_RE = /^\/(?:skill-automatch:)?(room|match)(?:\s+([\s\S]*))?$/i;
 
 function parseCommand(prompt) {
   const m = CMD_RE.exec(String(prompt || '').trim());
@@ -16,23 +16,23 @@ function parseCommand(prompt) {
 }
 
 function wrap(lines) {
-  return ['ROOM-STATUS (room-router output; relay it to the user as is):', ...lines, 'END-ROOM-STATUS'].join('\n');
+  return ['ROOM-STATUS (skill-automatch output; relay it to the user as is):', ...lines, 'END-ROOM-STATUS'].join('\n');
 }
 
 function statusLines(p, ctx) {
   const { wl, cfg } = ctx;
   const lines = [];
-  lines.push(`room-router: ${p.enabled ? 'on' : 'off'}`);
+  lines.push(`skill-automatch: ${p.enabled ? 'on' : 'off'}`);
   const how = p.provisional ? `provisional, re-checked until prompt ${cfg.retry_until_prompt}` : 'fixed';
   lines.push(`category: ${p.category} (${how})`);
   if (!p.skills.length) lines.push('skills: none for this category');
   for (const s of p.skills) {
     const what =
       s.mode === 'plugin'
-        ? `original plugin "${s.original}" is installed and applies itself; room-router injects nothing`
+        ? `original plugin "${s.original}" is installed and applies itself; skill-automatch injects nothing`
         : s.mode === 'skill'
         ? `installed skill "${s.original}" is used (one-line instruction)`
-        : `room-router rule card (~${estimateTokens(require('./whitelist').cardText(wl, s.id))} tokens)`;
+        : `skill-automatch rule card (~${estimateTokens(require('./whitelist').cardText(wl, s.id))} tokens)`;
     lines.push(`skill: ${s.id} - ${what}`);
   }
   for (const e of p.extra || []) lines.push(`skill: ${e} - added by /match`);
@@ -71,12 +71,12 @@ function handleRoom(args, ctx) {
       break;
     case 'off':
       p.enabled = false;
-      lines.push('changed: room-router is off for this session');
+      lines.push('changed: skill-automatch is off for this session');
       break;
     case 'on':
       p.enabled = true;
       p.needs_full = true;
-      lines.push('changed: room-router is on for this session');
+      lines.push('changed: skill-automatch is on for this session');
       break;
     case 'set':
       if (!CATEGORIES.includes(val)) {
@@ -149,7 +149,7 @@ function rankSkills(query, skills) {
   const q = terms(query);
   if (!q.length) return [];
   return skills
-    .filter((s) => !/^room-router:/.test(s.name))
+    .filter((s) => !/^skill-automatch:/.test(s.name))
     .map((s) => {
       const hay = `${s.name} ${s.description}`.toLowerCase();
       const words = new Set(hay.split(/[^\p{L}\p{N}]+/u));
@@ -184,7 +184,7 @@ function handleMatch(args, ctx) {
     if (ctx.cfg.match_external) {
       const safe = query.replace(/[^\p{L}\p{N} -]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
       lines.push(
-        `external search (not run by room-router): offer to run \`npx skills find "${safe}"\` and show results as UNVERIFIED suggestions with their source repo. Never install anything; the user decides.`
+        `external search (not run by skill-automatch): offer to run \`npx skills find "${safe}"\` and show results as UNVERIFIED suggestions with their source repo. Never install anything; the user decides.`
       );
     }
   }

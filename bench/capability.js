@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // v2 capability benchmark. For each task: does the matching skill get used, and is the result better?
-// Arms: none (skill not available), skill (skill installed, no room-router), router (skill + room-router).
+// Arms: none (skill not available), skill (skill installed, no skill-automatch), router (skill + skill-automatch).
 // Quality: blind pairwise judging of rendered screenshots, A/B order shuffled per pair.
 //
 //   node bench/capability.js                       # dry run
@@ -109,7 +109,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const tasks = fs.readdirSync(TASKS).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(TASKS, f), 'utf8')));
   // Each arm gets its own Claude config dir so plugin installs do not leak between arms. The skill is
-  // really installed (marketplace add + plugin install) so room-router detects it the way it would for a user.
+  // really installed (marketplace add + plugin install) so skill-automatch detects it the way it would for a user.
   const arms = { none: { cfg: 'clean', plugins: [] }, skill: { cfg: 'skills', plugins: [] }, router: { cfg: 'skills', plugins: [ROOT] } };
   const runs = tasks.length * 3 * args.reps;
   console.log(`model ${args.model}, judge ${args.judge}, ${tasks.length} task(s) x 3 arms x ${args.reps} reps = ${runs} runs + ${tasks.length * 3 * args.reps} judgements`);

@@ -116,7 +116,7 @@ function listSkills(cfgDir = configDir(), projectDir) {
     for (let i = before; i < out.length; i++) out[i].name = `anthropic-skills:${out[i].name}`;
   }
   for (const p of listPlugins(cfgDir, projectDir)) {
-    if (!p.enabled || !p.installPath || p.name === 'room-router') continue;
+    if (!p.enabled || !p.installPath || p.name === 'skill-automatch') continue;
     const before = out.length;
     skillsIn(path.join(p.installPath, 'skills'), `plugin:${p.name}`, out);
     for (let i = before; i < out.length; i++) out[i].name = `${p.name}:${out[i].name}`;

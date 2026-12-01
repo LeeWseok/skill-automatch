@@ -6,7 +6,7 @@ const { tmpDir, runHook, fixture } = require('./helpers');
 
 test('parseCommand recognises plain and namespaced forms only', () => {
   assert.deepStrictEqual(parseCommand('/room'), { cmd: 'room', args: '' });
-  assert.deepStrictEqual(parseCommand('  /room-router:match  sql formatting '), { cmd: 'match', args: 'sql formatting' });
+  assert.deepStrictEqual(parseCommand('  /skill-automatch:match  sql formatting '), { cmd: 'match', args: 'sql formatting' });
   assert.strictEqual(parseCommand('/roomy'), null);
   assert.strictEqual(parseCommand('please /room'), null);
 });

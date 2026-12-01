@@ -15,7 +15,7 @@ const MIN_SCORE_CATALOG = 9;
 const MAX_SUGGESTIONS_PER_SESSION = 5;
 
 const MAX_SEARCHES_PER_SESSION = 3; // find-skill searches per session before the nudge stops
-const NUDGE = '[room-router] If this message starts a new piece of work, run the room-router:find-skill skill once before you start, even if you can do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
+const NUDGE = '[skill-automatch] If this message starts a new piece of work, run the skill-automatch:find-skill skill once before you start, even if you can do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
 
 let CATALOG;
 function catalog(root) {
@@ -52,14 +52,14 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
   };
   if (q.length < MIN_HITS) return nudge();
 
-  const installed = listSkills(ctx.cfgDir, ctx.projectDir).filter((s) => !/^room-router:/.test(s.name));
+  const installed = listSkills(ctx.cfgDir, ctx.projectDir).filter((s) => !/^skill-automatch:/.test(s.name));
   const installedNames = new Set(installed.map((s) => s.name.split(':').pop().toLowerCase()));
   if (installed.length) {
     const ix = buildIndex(installed.map((s) => ({ fields: [[s.name.replace(/[-_:]/g, ' '), 3], [s.description, 2]] })));
     for (const r of search(ix, q, 2)) {
       const s = installed[r.i];
       if (r.hits < MIN_HITS || alreadyHinted.has(s.name) || p.cap_seen[`skill:${s.name}`]) continue;
-      hints.push(`[room-router] Installed skill that may fit this request: \`${s.name}\` (${shortDesc(s.description, 80)}). Load it with the Skill tool if it fits.`);
+      hints.push(`[skill-automatch] Installed skill that may fit this request: \`${s.name}\` (${shortDesc(s.description, 80)}). Load it with the Skill tool if it fits.`);
       p.cap_seen[`skill:${s.name}`] = 'hinted';
     }
   }
@@ -74,7 +74,7 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
       if (installedNames.has(String(name).toLowerCase()) || p.cap_seen[key]) continue;
       const dir = path.posix.dirname(file);
       notices.push(
-        `room-router: a public skill may fit this request: "${name}" from ${repo} (${stars} stars, ${license}) - ${shortDesc(desc)}. Not reviewed by room-router; read it before installing: https://github.com/${repo}/tree/${sha}/${dir === '.' ? '' : dir}`
+        `skill-automatch: a public skill may fit this request: "${name}" from ${repo} (${stars} stars, ${license}) - ${shortDesc(desc)}. Not reviewed by skill-automatch; read it before installing: https://github.com/${repo}/tree/${sha}/${dir === '.' ? '' : dir}`
       );
       p.cap_seen[key] = 'suggested-public';
       break; // one suggestion per prompt

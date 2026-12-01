@@ -82,9 +82,9 @@ test('/room off stops injection, /room on brings the full card back', () => {
   runHook('on-prompt.js', base, e);
   const off = runHook('on-prompt.js', { ...base, prompt: '/room off' }, e);
   assert.match(off.ctx, /ROOM-STATUS/);
-  assert.match(off.ctx, /room-router: off/);
+  assert.match(off.ctx, /skill-automatch: off/);
   assert.strictEqual(runHook('on-prompt.js', { ...base, prompt: 'next' }, e).stdout, '');
-  runHook('on-prompt.js', { ...base, prompt: '/room-router:room on' }, e);
+  runHook('on-prompt.js', { ...base, prompt: '/skill-automatch:room on' }, e);
   assert.match(runHook('on-prompt.js', { ...base, prompt: 'next' }, e).ctx, /Lean code/);
 });
 

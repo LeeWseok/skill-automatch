@@ -56,7 +56,7 @@ function configDir() {
 }
 
 function dataDir() {
-  return process.env.CLAUDE_PLUGIN_DATA || path.join(os.homedir(), '.room-router');
+  return process.env.CLAUDE_PLUGIN_DATA || path.join(os.homedir(), '.skill-automatch');
 }
 
 function readJson(file, fallback) {

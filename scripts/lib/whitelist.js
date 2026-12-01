@@ -48,7 +48,7 @@ function fullText(profile, wl, budget, root = ROOT) {
   for (const name of profile.extra || []) parts.push(`Use the installed \`${name}\` skill where it fits this session's work.`);
   const body = parts.filter(Boolean);
   if (!body.length) return '';
-  const text = [`[room-router] Room: ${profile.category}. Apply for the rest of this session:`, ...body].join('\n');
+  const text = [`[skill-automatch] Room: ${profile.category}. Apply for the rest of this session:`, ...body].join('\n');
   return truncateToBudget(text, budget);
 }
 
@@ -57,7 +57,7 @@ function reminderText(profile) {
   const extra = profile.extra || [];
   if (!active.length && !extra.length) return '';
   const names = [...active, ...extra].join(', ');
-  return `[room-router] Room: ${profile.category}. Keep applying: ${names} (rules given earlier this session).`;
+  return `[skill-automatch] Room: ${profile.category}. Keep applying: ${names} (rules given earlier this session).`;
 }
 
 // Returns { text, kind } and updates profile bookkeeping. kind: "full" | "reminder" | "none".

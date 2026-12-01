@@ -41,7 +41,7 @@ test('public match becomes a user-only notice with source and commit, once per s
   const r = recommend('이 주제로 찬반 토론해서 여러 관점으로 검토해줘', p, ctx(), ROOT);
   assert.strictEqual(r.hints.length, 0);
   assert.match(r.notices[0], /"debate-arena" from acme\/skills \(1234 stars, MIT\)/);
-  assert.match(r.notices[0], /Not reviewed by room-router/);
+  assert.match(r.notices[0], /Not reviewed by skill-automatch/);
   assert.match(r.notices[0], /github\.com\/acme\/skills\/tree\/abcdef123456\/debate-arena/);
   assert.strictEqual(recommend('찬반 토론 다시, 다른 관점으로', p, ctx(), ROOT).notices.length, 0);
 });
@@ -74,7 +74,7 @@ test('model mode: Claude gets a one-line nudge to search instead of a keyword no
   const r = recommend('우리 팀 의견이 갈려서 결론을 못 내겠어', { cap_seen: {} }, c, ROOT);
   assert.strictEqual(r.notices.length, 0);
   assert.strictEqual(r.hints.length, 1);
-  assert.match(r.hints[0], /room-router:find-skill/);
+  assert.match(r.hints[0], /skill-automatch:find-skill/);
 });
 
 test('model mode stops nudging after the per-session search cap', () => {

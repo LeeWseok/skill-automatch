@@ -33,12 +33,12 @@ function capabilityFor(prompt, p, ctx, root = ROOT) {
     if (!it) continue;
     const name = findSkill(it.skills, ctx.cfgDir, ctx.projectDir);
     if (name) {
-      hints.push(`[room-router] This task fits the installed \`${name}\` skill. Load it with the Skill tool before you start.`);
+      hints.push(`[skill-automatch] This task fits the installed \`${name}\` skill. Load it with the Skill tool before you start.`);
       p.cap_seen[id] = `used ${name}`;
     } else if (!p.cap_seen[id]) {
       const c = it.candidate;
       notices.push(
-        `room-router: this looks like a ${it.label} task. The "${c.name}" skill (${c.repo}, ${c.license}, reviewed at commit ${c.sha.slice(0, 7)}) can help, but it is not installed. To install it yourself: ${c.install}. Note: ${c.caution}. room-router never installs anything. Turn these tips off with /room cap off.`
+        `skill-automatch: this looks like a ${it.label} task. The "${c.name}" skill (${c.repo}, ${c.license}, reviewed at commit ${c.sha.slice(0, 7)}) can help, but it is not installed. To install it yourself: ${c.install}. Note: ${c.caution}. skill-automatch never installs anything. Turn these tips off with /room cap off.`
       );
       p.cap_seen[id] = 'suggested';
     }

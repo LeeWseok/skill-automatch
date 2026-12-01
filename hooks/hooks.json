@@ -1,5 +1,5 @@
 {
-  "description": "room-router: classify the session and inject efficiency rules. Always exits 0 (fail-open).",
+  "description": "skill-automatch: classify the session and inject efficiency rules. Always exits 0 (fail-open).",
   "hooks": {
     "UserPromptSubmit": [
       {

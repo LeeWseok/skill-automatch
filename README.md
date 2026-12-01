@@ -1,6 +1,8 @@
-# room-router
+# skill-automatch
 
-A Claude Code plugin that works out what a session (a "room") is for from its first prompts, then applies one or two whitelisted efficiency rules for the rest of that session. You never type a slash command to turn them on.
+A Claude Code plugin that matches skills to the conversation automatically. When a message starts a new piece of work, Claude searches an offline catalog of about 59,000 public skills from GitHub and mentions at most one that fits, in the user's language. Nothing is installed for you. Skills you already have are pointed to when they fit.
+
+It also works out what a session (a "room") is for from its first prompts and applies one or two whitelisted efficiency rules for the rest of that session. You never type a slash command to turn them on.
 
 - **Coding** room: a short "lean code" rule (smallest complete change, no speculative code).
 - **Data** room: lean code plus "results first".
@@ -14,38 +16,38 @@ Status: MVP. See [Measurement](#measurement) for what it does and does not save.
 Requires Node.js 18 or newer on `PATH` (macOS, Linux or Windows).
 
 ```sh
-claude plugin marketplace add <owner>/room-router
-claude plugin install room-router@room-router
+claude plugin marketplace add <owner>/skill-automatch
+claude plugin install skill-automatch@skill-automatch
 ```
 
-To try it without installing: `claude --plugin-dir /path/to/room-router`.
+To try it without installing: `claude --plugin-dir /path/to/skill-automatch`.
 
 ## How it works
 
 1. On every prompt, a `UserPromptSubmit` hook runs `scripts/on-prompt.js`.
 2. The first prompt is classified by keyword rules (English and Korean) into `coding`, `data`, `research`, `writing` or `general`. If it is ambiguous (for example "hi"), the room stays `general` and the 2nd and 3rd prompts are tried again. After the 3rd prompt the room is fixed.
 3. The chosen rules are injected once in full (at most 300 estimated tokens), then as a one-line reminder of about 20 tokens on each later prompt. After the conversation is compacted, a `SessionStart` hook injects the full rules again.
-4. If the original project behind a rule is already installed, room-router uses it instead of its own card:
-   - installed and enabled as a plugin (it injects itself): room-router injects nothing for that rule;
-   - installed as a skill: room-router injects one line telling Claude to use that skill;
-   - not installed: room-router injects its own short card.
+4. If the original project behind a rule is already installed, skill-automatch uses it instead of its own card:
+   - installed and enabled as a plugin (it injects itself): skill-automatch injects nothing for that rule;
+   - installed as a skill: skill-automatch injects one line telling Claude to use that skill;
+   - not installed: skill-automatch injects its own short card.
 
 ### Capability skills (v2)
 
-Some skills make a task possible or its result better, rather than cheaper: building slides, Word, Excel or PDF files, designing a web page, reading a YouTube video's transcript. On every prompt room-router also looks for these tasks (keyword and URL rules) and checks a small reviewed catalog, `capabilities.json`:
+Some skills make a task possible or its result better, rather than cheaper: building slides, Word, Excel or PDF files, designing a web page, reading a YouTube video's transcript. On every prompt skill-automatch also looks for these tasks (keyword and URL rules) and checks a small reviewed catalog, `capabilities.json`:
 
 - **The matching skill is installed:** one line for that prompt only tells Claude to load it. This matters most for quality skills that Claude rarely picks on its own (see [Measurement](#measurement)).
-- **It is not installed:** a notice that only you see (Claude never sees it) shows where to get it, its license and the commit it was reviewed at. It appears once per task type per session. room-router never installs anything.
+- **It is not installed:** a notice that only you see (Claude never sees it) shows where to get it, its license and the commit it was reviewed at. It appears once per task type per session. skill-automatch never installs anything.
 
 Catalog entries are read by a person before they are added: license, the scripts they run, whether they install programs or send data to outside services, pinned to a commit. Skills that send your data to a paid outside API are left out. Turn the tips off for a session with `/room cap off`.
 
 ### Public skill suggestions (v3)
 
-When neither a reviewed capability skill nor an installed skill fits, room-router searches an offline index of public skills (`catalog/index.json.gz`) and may show you one suggestion. The notice is for you only; Claude never sees it and nothing is installed.
+When neither a reviewed capability skill nor an installed skill fits, skill-automatch searches an offline index of public skills (`catalog/index.json.gz`) and may show you one suggestion. The notice is for you only; Claude never sees it and nothing is installed.
 
-- **How the index was built (2026-12-01):** GitHub search for skill repositories with 100 or more stars (topics such as `agent-skills` and `claude-skills`, plus README mentions of `SKILL.md`), kept if they have a license and were pushed in the last 12 months. 4,724 repositories were kept; 3,805 of them contained `SKILL.md` files. Each file's name, description and headings were read as text (never run) and pinned to the commit that was read. Copies of the same skill were merged into the most-starred one, and skills in dot folders (`.claude/`, `.cursor/` …) were left out: 60,297 skills remain.
+- **How the index was built (2026-12-01):** GitHub search for skill repositories with 100 or more stars (topics such as `agent-skills` and `claude-skills`, plus README mentions of `SKILL.md`), kept if they have a license and were pushed in the last 12 months. 4,724 repositories were kept; 3,805 of them contained `SKILL.md` files. Each file's name, description and headings were read as text (never run) and pinned to the commit that was read. Copies of the same skill were merged into the most-starred one, and skills in dot folders (`.claude/`, `.cursor/` …) and test fixtures were left out: 59,298 skills remain.
 - **Matching:** keyword scoring (BM25) over the skill's name, description and headings. Korean words in your prompt are mapped to English search terms. A suggestion needs at least two matching terms and a score above a threshold set from labeled example prompts (`tools/catalog/calibrate.js`). On its 25 examples, 14 of 15 prompts that should get a suggestion got one and none of the 10 that should not did. These examples were used to set the threshold, so this is not an accuracy estimate.
-- **Limits:** at most one suggestion per prompt and five per session. Suggested skills are not reviewed by room-router; the notice says so and links to the exact commit. With the index loaded, the hook took about 0.4 s per prompt on a cloud Linux machine.
+- **Limits:** at most one suggestion per prompt and five per session. Suggested skills are not reviewed by skill-automatch; the notice says so and links to the exact commit. With the index loaded, the hook took about 0.4 s per prompt on a cloud Linux machine.
 - **Default since v3.1 (`"public_mode": "model"`):** instead of matching keywords itself, the hook adds one line (about 50 tokens) asking Claude to run the `find-skill` skill when a message starts a new piece of work. Claude, which reads the whole conversation, writes English search keywords, searches the same offline index and mentions at most one fitting skill at the end of its reply. After 3 searches in a session (`max_searches`) the hook stops asking. No extra model or download is needed; the search uses the model you are already running. Set `"public_mode": "notice"` for the keyword-only, user-only notice described above.
 - Turn suggestions off with `"public_suggestions": false` in `config.json`. Maintainers rebuild the index with `tools/catalog/crawl.js`, `build-index.js` and `calibrate.js`.
 
@@ -56,12 +58,12 @@ When neither a reviewed capability skill nor an installed skill fits, room-route
 | `/room` | Shows the category, active rules, how they are applied and their token cost |
 | `/room set <category>` | Changes the category |
 | `/room add <rule>` / `/room remove <rule>` | Adds or removes a whitelisted rule (at most 2) |
-| `/room off` / `/room on` | Turns room-router off or on for this session |
+| `/room off` / `/room on` | Turns skill-automatch off or on for this session |
 | `/room cap off` / `/room cap on` | Turns capability skill tips off or on for this session |
 | `/room reset` | Classifies the session again from the next prompt |
 | `/match [what you need]` | Picks the installed skill that best fits and uses it for this session. If none fits, it offers an external search (`npx skills find`) and shows the results as unverified suggestions. It never installs anything. |
 
-Both commands are handled inside the hook, so they need no permission prompt. With other plugins installed the commands may appear as `/room-router:room` and `/room-router:match`.
+Both commands are handled inside the hook, so they need no permission prompt. With other plugins installed the commands may appear as `/skill-automatch:room` and `/skill-automatch:match`.
 
 ### Settings
 
@@ -83,7 +85,7 @@ Optional `config.json` in the plugin data folder (`~/.claude/plugins/data/<plugi
 `bench/run.js` runs the same tasks under three arms and compares them from the session results:
 
 - `off`: no plugin;
-- `card`: room-router with its own cards;
+- `card`: skill-automatch with its own cards;
 - `original`: the original upstream plugin alone (only for rules that have one).
 
 It records input, output and cache tokens, cost, lines changed (`git diff --numstat`), time, and a pass/fail quality check per task (hidden acceptance tests for coding tasks, required facts for the others). Run order is shuffled, and each task and arm is repeated (3 times by default). Results are reported as median and range.
@@ -95,7 +97,7 @@ node bench/run.js --yes --model sonnet --reps 3 \
 node bench/summarize.js bench/results/<stamp>.jsonl
 ```
 
-Disable any globally enabled efficiency plugins while benchmarking; the script warns if it finds one. The five tasks are two coding tasks, one data task, one research task and one writing task. The writing task is a control: room-router injects nothing there, so it should show no change.
+Disable any globally enabled efficiency plugins while benchmarking; the script warns if it finds one. The five tasks are two coding tasks, one data task, one research task and one writing task. The writing task is a control: skill-automatch injects nothing there, so it should show no change.
 
 ### Results (2026-12-01, sonnet, 5 runs per task and arm)
 
@@ -120,13 +122,13 @@ Five runs per cell is a small sample and the ranges overlap for several rows; tr
 
 ### Capability skills (2026-12-01, sonnet, 5 runs per arm)
 
-`bench/capability.js` builds the same landing page under three arms: `none` (no design skill), `skill` (Anthropic's `frontend-design` installed from `anthropics/skills` at commit `e4bb5d9`), and `router` (the skill plus room-router). A separate sonnet judge compares screenshots in blind pairs with a fixed rubric.
+`bench/capability.js` builds the same landing page under three arms: `none` (no design skill), `skill` (Anthropic's `frontend-design` installed from `anthropics/skills` at commit `e4bb5d9`), and `router` (the skill plus skill-automatch). A separate sonnet judge compares screenshots in blind pairs with a fixed rubric.
 
 | arm | runs that used the skill | median cost |
 |---|---|---|
 | none | 0/5 | $0.110 |
 | skill (installed only) | 0/5 | $0.128 |
-| router (installed + room-router) | **5/5** | $0.138 |
+| router (installed + skill-automatch) | **5/5** | $0.138 |
 
 | pair | judge's picks |
 |---|---|
@@ -134,7 +136,7 @@ Five runs per cell is a small sample and the ranges overlap for several rows; tr
 | none vs router | none 3, router 2 |
 | skill vs router | skill 3, router 2 |
 
-What this shows: room-router reliably gets an installed quality skill used (0/5 -> 5/5). It does **not** yet show that using it makes the page look better: the judge preferred the `router` pages in only 2 of 5 pairs against each other arm. The `skill` arm never used the skill, yet beat `none` 4 to 1, which suggests the judge's picks at this sample size are close to noise. A human blind review and more runs are the next step. Slides were not measured this way: in a separate check, Claude used the installed `pptx` skill 9 of 9 times without any hint, so room-router adds little there. YouTube tasks could not be measured in the test environment (no network access to YouTube).
+What this shows: skill-automatch reliably gets an installed quality skill used (0/5 -> 5/5). It does **not** yet show that using it makes the page look better: the judge preferred the `router` pages in only 2 of 5 pairs against each other arm. The `skill` arm never used the skill, yet beat `none` 4 to 1, which suggests the judge's picks at this sample size are close to noise. A human blind review and more runs are the next step. Slides were not measured this way: in a separate check, Claude used the installed `pptx` skill 9 of 9 times without any hint, so skill-automatch adds little there. YouTube tasks could not be measured in the test environment (no network access to YouTube).
 
 Full results: [docs/benchmarks/2026-12-01-capability-web.md](docs/benchmarks/2026-12-01-capability-web.md).
 
@@ -142,7 +144,7 @@ Full results: [docs/benchmarks/2026-12-01-capability-web.md](docs/benchmarks/202
 
 - Keyword rules miss rooms that are described in unusual words. The classifier's own test set (`test/fixtures/labeled-prompts.json`) was used while writing the rules, so its score there is not an accuracy estimate.
 - A room's category is fixed after the 3rd prompt. Purpose changes later in the conversation are not detected yet.
-- An original plugin that injects itself applies to every session, including writing rooms. room-router cannot turn another plugin off per session; `/room` only reports it.
+- An original plugin that injects itself applies to every session, including writing rooms. skill-automatch cannot turn another plugin off per session; `/room` only reports it.
 - Token counts are estimates (about 4 ASCII characters or 1 non-ASCII character per token).
 
 ## Development

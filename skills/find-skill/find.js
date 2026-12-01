@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Searches room-router's offline catalog of public skills (catalog/index.json.gz). No network.
+// Searches skill-automatch's offline catalog of public skills (catalog/index.json.gz). No network.
 //   node find.js "english keywords describing the task"
 const path = require('path');
 const { queryTerms, search, readIndex } = require('../../scripts/lib/bm25');
@@ -12,7 +12,7 @@ function main() {
   try {
     ix = readIndex(path.join(__dirname, '..', '..', 'catalog'));
   } catch (_) {
-    return console.log('room-router catalog not found');
+    return console.log('skill-automatch catalog not found');
   }
   // BM25 first, then a small bonus for stars so well-used copies of a skill rank higher.
   const hits = search(ix, queryTerms(q), 30)

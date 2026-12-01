@@ -1,5 +1,5 @@
 {
-  "name": "room-router",
+  "name": "skill-automatch",
   "version": "0.1.0",
   "private": true,
   "description": "Session-purpose router that applies whitelisted efficiency rules via hooks",

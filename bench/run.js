@@ -7,7 +7,7 @@
 //   node bench/run.js --yes --model haiku --reps 3
 //   node bench/run.js --yes --original lean-code=/path/to/ponytail --original concise=/path/to/caveman
 //
-// Arms: off (no plugin), card (room-router), original (the upstream plugin alone, per skill).
+// Arms: off (no plugin), card (skill-automatch), original (the upstream plugin alone, per skill).
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -84,7 +84,7 @@ function sh(cmd, args, opts = {}) {
 
 function prepareWorkdir(task, runId) {
   // Outside the repo: files inside a --plugin-dir are protected, so edits there are refused.
-  const work = path.join(os.tmpdir(), 'room-router-bench', runId);
+  const work = path.join(os.tmpdir(), 'skill-automatch-bench', runId);
   fs.rmSync(work, { recursive: true, force: true });
   fs.mkdirSync(work, { recursive: true });
   const fixture = path.join(task.dir, 'fixture');
@@ -222,7 +222,7 @@ function runOnce(task, arm, rep, args, stamp) {
 }
 
 function contamination() {
-  const watch = new Set(['room-router', ...Object.values(WL.skills).map((s) => s.upstream && s.upstream.plugin).filter(Boolean)]);
+  const watch = new Set(['skill-automatch', ...Object.values(WL.skills).map((s) => s.upstream && s.upstream.plugin).filter(Boolean)]);
   return listPlugins(configDir(), process.cwd()).filter((p) => p.enabled && watch.has(p.name)).map((p) => p.key);
 }
 

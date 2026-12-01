@@ -1,12 +1,14 @@
 {
-  "name": "room-router",
-  "description": "Session-purpose router for efficiency rules",
-  "owner": { "name": "room-router maintainers" },
+  "name": "skill-automatch",
+  "description": "Automatic skill matching for Claude Code",
+  "owner": {
+    "name": "skill-automatch maintainers"
+  },
   "plugins": [
     {
-      "name": "room-router",
+      "name": "skill-automatch",
       "source": "./",
-      "description": "Applies whitelisted efficiency rules that fit the session's purpose."
+      "description": "Suggests installed or public skills that fit the current task and applies efficiency rules that fit the session's purpose."
     }
   ]
 }
