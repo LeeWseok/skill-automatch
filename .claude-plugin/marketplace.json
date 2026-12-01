@@ -1,0 +1,12 @@
+{
+  "name": "room-router",
+  "description": "Session-purpose router for efficiency rules",
+  "owner": { "name": "room-router maintainers" },
+  "plugins": [
+    {
+      "name": "room-router",
+      "source": "./",
+      "description": "Applies whitelisted efficiency rules that fit the session's purpose."
+    }
+  ]
+}

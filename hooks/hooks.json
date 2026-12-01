@@ -1,0 +1,30 @@
+{
+  "description": "room-router: classify the session and inject efficiency rules. Always exits 0 (fail-open).",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/on-prompt.js"],
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/on-compact.js"],
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

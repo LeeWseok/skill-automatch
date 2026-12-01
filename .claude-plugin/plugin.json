@@ -1,0 +1,8 @@
+{
+  "name": "room-router",
+  "version": "0.1.0",
+  "description": "Classifies a session's purpose from its first prompts and applies 1-2 whitelisted efficiency rule cards to every prompt, without typing a slash command.",
+  "license": "MIT",
+  "keywords": ["efficiency", "tokens", "hooks", "router"],
+  "engines": { "node": ">=18" }
+}

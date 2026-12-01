@@ -1,0 +1,9 @@
+# Session profiles and logs never get committed (no prompt text is stored, but keep them local anyway)
+sessions/
+*.log
+bench/results/
+bench/.work/
+node_modules/
+.env
+.env.*
+.DS_Store
