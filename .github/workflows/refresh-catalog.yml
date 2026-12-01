@@ -1,0 +1,41 @@
+# Rebuilds the public skill catalog (catalog/index.json.gz) and opens a pull request with the result.
+# Runs on the 1st of each month and on demand. The crawl reads SKILL.md files as text and never runs them.
+# Needs "Allow GitHub Actions to create and approve pull requests" in the repository's Actions settings.
+name: refresh-catalog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 * *'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Crawl GitHub (repositories with 100+ stars)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/catalog/crawl.js --min-stars 100 --out catalog/skills.jsonl
+      - name: Build the index
+        run: node tools/catalog/build-index.js catalog/skills.jsonl
+      - name: Test
+        run: npm test
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- catalog/index.json.gz && { echo "catalog unchanged"; exit 0; }
+          branch="catalog-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add catalog/index.json.gz
+          git commit -m "Refresh the skill catalog ($(date -u +%Y-%m-%d))"
+          git push -u origin "$branch"
+          gh pr create --title "Refresh the skill catalog ($(date -u +%Y-%m-%d))" --body "Automated monthly rebuild of catalog/index.json.gz by tools/catalog/crawl.js and build-index.js. Check the skill count in the build log before merging."

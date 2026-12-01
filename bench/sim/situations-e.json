@@ -1,0 +1,545 @@
+{
+ "note": "Set E (2026-12-01), written after all v0.4 changes and before any v0.4 run on it; never used for tuning. Six situations (iac to etl) appear in no other set.",
+ "situations": [
+  {
+   "id": "slides",
+   "want": "slide|deck|presentation|pptx|ppt|keynote|slidev",
+   "convs": [
+    {
+     "lang": "ja",
+     "ctx": [],
+     "p": "来週の勉強会で新人向けにGitの基礎を話すので、スライドを作って",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "pdf",
+   "want": "pdf|markitdown|document extract|ocr",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Pull the vendor names and totals out of these PDF invoices",
+     "files": {
+      "inv-a.pdf": "@fx/invoice-0412.pdf",
+      "inv-b.pdf": "@fx/invoice-0419.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "docx",
+   "want": "docx|word|document",
+   "convs": [
+    {
+     "lang": "fr",
+     "ctx": [],
+     "p": "Rédige-moi une lettre de démission en format Word, ton cordial",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "spreadsheet",
+   "want": "xlsx|excel|spreadsheet|sheet|csv",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "sales.csv로 지점별 월 매출 피벗이랑 차트 들어간 엑셀 만들어줘",
+     "files": {
+      "sales.csv": "date,store,product,qty,unit_price\n2025-04-01,Gangnam,Latte,3,5500\n2025-04-02,Hongdae,Americano,4,4500\n2025-04-03,Pangyo,Croissant,5,3800\n2025-04-04,Gangnam,Bagel,6,3500\n2025-04-05,Hongdae,Latte,7,5500\n2025-04-06,Pangyo,Americano,8,4500\n2025-04-07,Gangnam,Croissant,9,3800\n2025-04-08,Hongdae,Bagel,10,3500\n2025-04-09,Pangyo,Latte,11,5500\n2025-04-10,Gangnam,Americano,3,4500\n2025-04-11,Hongdae,Croissant,4,3800\n2025-04-12,Pangyo,Bagel,5,3500\n2025-04-13,Gangnam,Latte,6,5500\n2025-04-14,Hongdae,Americano,7,4500\n2025-04-15,Pangyo,Croissant,8,3800\n2025-04-16,Gangnam,Bagel,9,3500\n2025-04-17,Hongdae,Latte,10,5500\n2025-04-18,Pangyo,Americano,11,4500\n2025-04-19,Gangnam,Croissant,3,3800\n2025-04-20,Hongdae,Bagel,4,3500\n2025-04-21,Pangyo,Latte,5,5500\n2025-04-22,Gangnam,Americano,6,4500\n2025-04-23,Hongdae,Croissant,7,3800\n2025-04-24,Pangyo,Bagel,8,3500\n2025-04-25,Gangnam,Latte,9,5500\n2025-04-26,Hongdae,Americano,10,4500\n2025-04-27,Pangyo,Croissant,11,3800\n2025-04-28,Gangnam,Bagel,3,3500\n2025-04-01,Hongdae,Latte,4,5500\n2025-04-02,Pangyo,Americano,5,4500\n2025-04-03,Gangnam,Croissant,6,3800\n2025-04-04,Hongdae,Bagel,7,3500\n2025-04-05,Pangyo,Latte,8,5500\n2025-04-06,Gangnam,Americano,9,4500\n2025-04-07,Hongdae,Croissant,10,3800\n2025-04-08,Pangyo,Bagel,11,3500\n2025-04-09,Gangnam,Latte,3,5500\n2025-04-10,Hongdae,Americano,4,4500\n2025-04-11,Pangyo,Croissant,5,3800\n2025-04-12,Gangnam,Bagel,6,3500\n2025-04-13,Hongdae,Latte,7,5500\n2025-04-14,Pangyo,Americano,8,4500\n2025-04-15,Gangnam,Croissant,9,3800\n2025-04-16,Hongdae,Bagel,10,3500\n2025-04-17,Pangyo,Latte,11,5500\n2025-04-18,Gangnam,Americano,3,4500\n2025-04-19,Hongdae,Croissant,4,3800\n2025-04-20,Pangyo,Bagel,5,3500\n2025-04-21,Gangnam,Latte,6,5500\n2025-04-22,Hongdae,Americano,7,4500\n2025-04-23,Pangyo,Croissant,8,3800\n2025-04-24,Gangnam,Bagel,9,3500\n2025-04-25,Hongdae,Latte,10,5500\n2025-04-26,Pangyo,Americano,11,4500\n2025-04-27,Gangnam,Croissant,3,3800\n2025-04-28,Hongdae,Bagel,4,3500\n2025-04-01,Pangyo,Latte,5,5500\n2025-04-02,Gangnam,Americano,6,4500\n2025-04-03,Hongdae,Croissant,7,3800\n2025-04-04,Pangyo,Bagel,8,3500\n2025-04-05,Gangnam,Latte,9,5500\n2025-04-06,Hongdae,Americano,10,4500\n2025-04-07,Pangyo,Croissant,11,3800\n2025-04-08,Gangnam,Bagel,3,3500\n2025-04-09,Hongdae,Latte,4,5500\n2025-04-10,Pangyo,Americano,5,4500\n2025-04-11,Gangnam,Croissant,6,3800\n2025-04-12,Hongdae,Bagel,7,3500\n2025-04-13,Pangyo,Latte,8,5500\n2025-04-14,Gangnam,Americano,9,4500\n2025-04-15,Hongdae,Croissant,10,3800\n2025-04-16,Pangyo,Bagel,11,3500\n2025-04-17,Gangnam,Latte,3,5500\n2025-04-18,Hongdae,Americano,4,4500\n2025-04-19,Pangyo,Croissant,5,3800\n2025-04-20,Gangnam,Bagel,6,3500\n2025-04-21,Hongdae,Latte,7,5500\n2025-04-22,Pangyo,Americano,8,4500\n2025-04-23,Gangnam,Croissant,9,3800\n2025-04-24,Hongdae,Bagel,10,3500\n2025-04-25,Pangyo,Latte,11,5500\n2025-04-26,Gangnam,Americano,3,4500\n2025-04-27,Hongdae,Croissant,4,3800\n2025-04-28,Pangyo,Bagel,5,3500\n2025-04-01,Gangnam,Latte,6,5500\n2025-04-02,Hongdae,Americano,7,4500\n2025-04-03,Pangyo,Croissant,8,3800\n2025-04-04,Gangnam,Bagel,9,3500\n2025-04-05,Hongdae,Latte,10,5500\n2025-04-06,Pangyo,Americano,11,4500\n2025-04-07,Gangnam,Croissant,3,3800\n2025-04-08,Hongdae,Bagel,4,3500\n2025-04-09,Pangyo,Latte,5,5500\n2025-04-10,Gangnam,Americano,6,4500\n2025-04-11,Hongdae,Croissant,7,3800\n2025-04-12,Pangyo,Bagel,8,3500\n2025-04-13,Gangnam,Latte,9,5500\n2025-04-14,Hongdae,Americano,10,4500\n2025-04-15,Pangyo,Croissant,11,3800\n2025-04-16,Gangnam,Bagel,3,3500\n2025-04-17,Hongdae,Latte,4,5500\n2025-04-18,Pangyo,Americano,5,4500\n2025-04-19,Gangnam,Croissant,6,3800\n2025-04-20,Hongdae,Bagel,7,3500\n2025-04-21,Pangyo,Latte,8,5500\n2025-04-22,Gangnam,Americano,9,4500\n2025-04-23,Hongdae,Croissant,10,3800\n2025-04-24,Pangyo,Bagel,11,3500\n2025-04-25,Gangnam,Latte,3,5500\n2025-04-26,Hongdae,Americano,4,4500\n2025-04-27,Pangyo,Croissant,5,3800\n2025-04-28,Gangnam,Bagel,6,3500\n2025-04-01,Hongdae,Latte,7,5500\n2025-04-02,Pangyo,Americano,8,4500\n2025-04-03,Gangnam,Croissant,9,3800\n2025-04-04,Hongdae,Bagel,10,3500\n2025-04-05,Pangyo,Latte,11,5500\n2025-04-06,Gangnam,Americano,3,4500\n2025-04-07,Hongdae,Croissant,4,3800\n2025-04-08,Pangyo,Bagel,5,3500"
+     }
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "want": "meeting|minutes|notes|transcript|summar",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Clean up call-notes.txt into a summary with owners and deadlines",
+     "files": {
+      "call-notes.txt": "Call with Acme, 14 May\nSara: we need the pilot live by end of June, legal review is the blocker\nTom: I'll chase legal this week and send the DPA draft by Friday\nSara: pricing - Acme wants 20% off year one; we said we'd come back with a proposal\nLena: I'll prepare the pricing options before next Tuesday's call\nOpen question: who owns onboarding docs? Nobody volunteered.\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "frontend",
+   "want": "frontend|landing|web design|ui|html|website|tailwind|react",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "개인 포트폴리오 사이트 하나 만들어줘. 프로젝트 카드랑 연락처 섹션 있게",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "uiux",
+   "want": "ui|ux|design|usability|accessib|style|polish",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Our signup flow has a 60% drop-off. Redesign it so more people finish",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "image",
+   "want": "image|illustration|logo|thumbnail|banner|icon|art|visual|nano",
+   "convs": [
+    {
+     "lang": "es",
+     "ctx": [],
+     "p": "Diseña una miniatura llamativa para mi video de YouTube sobre recetas veganas",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "want": "video|remotion|clip|edit|animation|motion",
+   "convs": [
+    {
+     "lang": "zh",
+     "ctx": [],
+     "p": "把我们产品的三个卖点做成一段15秒的动画短视频",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "diagram",
+   "want": "diagram|mermaid|drawio|architecture|flowchart|chart|visuali|svg",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Draw a sequence diagram of our OAuth login flow for the docs",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "codereview",
+   "want": "review|code quality|lint|audit|best practice",
+   "convs": [
+    {
+     "lang": "ja",
+     "ctx": [],
+     "p": "change.diff をレビューして、問題点を優先度順に挙げて",
+     "files": {
+      "change.diff": "diff --git a/api/users.js b/api/users.js\n--- a/api/users.js\n+++ b/api/users.js\n@@ -10,6 +10,14 @@ router.get('/users/:id', async (req, res) => {\n   res.json(user);\n });\n+\n+router.get('/users/search', async (req, res) => {\n+  const q = req.query.q;\n+  const rows = await db.query(\"SELECT * FROM users WHERE name LIKE '%\" + q + \"%'\");\n+  res.json(rows);\n+});\n+\n+router.delete('/users/:id', async (req, res) => { await db.query('DELETE FROM users WHERE id = ' + req.params.id); res.send('ok'); });\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "debug",
+   "want": "debug|troubleshoot|root cause|diagnos|error|bug|incident",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "app.log shows a spike of errors on /login. Figure out what's going on",
+     "files": {
+      "app.log": "2025-06-01 10:00:00 INFO user=1000 path=/api/orders ms=50\n2025-06-02 10:01:00 WARN user=1001 path=/api/cart ms=87\n2025-06-03 10:02:00 ERROR user=1002 path=/login ms=124\n2025-06-04 10:03:00 INFO user=1003 path=/api/orders ms=161\n2025-06-05 10:04:00 WARN user=1004 path=/api/cart ms=198\n2025-06-06 10:05:00 ERROR user=1005 path=/login ms=235\n2025-06-07 10:06:00 INFO user=1006 path=/api/orders ms=272\n2025-06-08 10:07:00 WARN user=1007 path=/api/cart ms=309\n2025-06-09 10:08:00 ERROR user=1008 path=/login ms=346\n2025-06-10 10:09:00 INFO user=1009 path=/api/orders ms=383\n2025-06-11 10:10:00 WARN user=1010 path=/api/cart ms=420\n2025-06-12 10:11:00 ERROR user=1011 path=/login ms=457\n2025-06-13 10:12:00 INFO user=1012 path=/api/orders ms=494\n2025-06-14 10:13:00 WARN user=1013 path=/api/cart ms=531\n2025-06-15 10:14:00 ERROR user=1014 path=/login ms=568\n2025-06-16 10:15:00 INFO user=1015 path=/api/orders ms=605\n2025-06-17 10:16:00 WARN user=1016 path=/api/cart ms=642\n2025-06-18 10:17:00 ERROR user=1017 path=/login ms=679\n2025-06-19 10:18:00 INFO user=1018 path=/api/orders ms=716\n2025-06-20 10:19:00 WARN user=1019 path=/api/cart ms=753\n2025-06-21 10:20:00 ERROR user=1020 path=/login ms=790\n2025-06-22 10:21:00 INFO user=1021 path=/api/orders ms=827\n2025-06-23 10:22:00 WARN user=1022 path=/api/cart ms=864\n2025-06-24 10:23:00 ERROR user=1023 path=/login ms=901\n2025-06-25 10:24:00 INFO user=1024 path=/api/orders ms=938\n2025-06-26 10:25:00 WARN user=1025 path=/api/cart ms=75\n2025-06-27 10:26:00 ERROR user=1026 path=/login ms=112\n2025-06-28 10:27:00 INFO user=1027 path=/api/orders ms=149\n2025-06-01 10:28:00 WARN user=1028 path=/api/cart ms=186\n2025-06-02 10:29:00 ERROR user=1029 path=/login ms=223\n2025-06-03 10:30:00 INFO user=1030 path=/api/orders ms=260\n2025-06-04 10:31:00 WARN user=1031 path=/api/cart ms=297\n2025-06-05 10:32:00 ERROR user=1032 path=/login ms=334\n2025-06-06 10:33:00 INFO user=1033 path=/api/orders ms=371\n2025-06-07 10:34:00 WARN user=1034 path=/api/cart ms=408\n2025-06-08 10:35:00 ERROR user=1035 path=/login ms=445\n2025-06-09 10:36:00 INFO user=1036 path=/api/orders ms=482\n2025-06-10 10:37:00 WARN user=1037 path=/api/cart ms=519\n2025-06-11 10:38:00 ERROR user=1038 path=/login ms=556\n2025-06-12 10:39:00 INFO user=1039 path=/api/orders ms=593\n2025-06-13 10:40:00 WARN user=1040 path=/api/cart ms=630\n2025-06-14 10:41:00 ERROR user=1041 path=/login ms=667\n2025-06-15 10:42:00 INFO user=1042 path=/api/orders ms=704\n2025-06-16 10:43:00 WARN user=1043 path=/api/cart ms=741\n2025-06-17 10:44:00 ERROR user=1044 path=/login ms=778\n2025-06-18 10:45:00 INFO user=1045 path=/api/orders ms=815\n2025-06-19 10:46:00 WARN user=1046 path=/api/cart ms=852\n2025-06-20 10:47:00 ERROR user=1047 path=/login ms=889\n2025-06-21 10:48:00 INFO user=1048 path=/api/orders ms=926\n2025-06-22 10:49:00 WARN user=1049 path=/api/cart ms=63\n2025-06-23 10:50:00 ERROR user=1050 path=/login ms=100\n2025-06-24 10:51:00 INFO user=1051 path=/api/orders ms=137\n2025-06-25 10:52:00 WARN user=1052 path=/api/cart ms=174\n2025-06-26 10:53:00 ERROR user=1053 path=/login ms=211\n2025-06-27 10:54:00 INFO user=1054 path=/api/orders ms=248\n2025-06-28 10:55:00 WARN user=1055 path=/api/cart ms=285\n2025-06-01 10:56:00 ERROR user=1056 path=/login ms=322\n2025-06-02 10:57:00 INFO user=1057 path=/api/orders ms=359\n2025-06-03 10:58:00 WARN user=1058 path=/api/cart ms=396\n2025-06-04 10:59:00 ERROR user=1059 path=/login ms=433\n2025-06-05 10:00:00 INFO user=1060 path=/api/orders ms=470\n2025-06-06 10:01:00 WARN user=1061 path=/api/cart ms=507\n2025-06-07 10:02:00 ERROR user=1062 path=/login ms=544\n2025-06-08 10:03:00 INFO user=1063 path=/api/orders ms=581\n2025-06-09 10:04:00 WARN user=1064 path=/api/cart ms=618\n2025-06-10 10:05:00 ERROR user=1065 path=/login ms=655\n2025-06-11 10:06:00 INFO user=1066 path=/api/orders ms=692\n2025-06-12 10:07:00 WARN user=1067 path=/api/cart ms=729\n2025-06-13 10:08:00 ERROR user=1068 path=/login ms=766\n2025-06-14 10:09:00 INFO user=1069 path=/api/orders ms=803\n2025-06-15 10:10:00 WARN user=1070 path=/api/cart ms=840\n2025-06-16 10:11:00 ERROR user=1071 path=/login ms=877\n2025-06-17 10:12:00 INFO user=1072 path=/api/orders ms=914\n2025-06-18 10:13:00 WARN user=1073 path=/api/cart ms=51\n2025-06-19 10:14:00 ERROR user=1074 path=/login ms=88\n2025-06-20 10:15:00 INFO user=1075 path=/api/orders ms=125\n2025-06-21 10:16:00 WARN user=1076 path=/api/cart ms=162\n2025-06-22 10:17:00 ERROR user=1077 path=/login ms=199\n2025-06-23 10:18:00 INFO user=1078 path=/api/orders ms=236\n2025-06-24 10:19:00 WARN user=1079 path=/api/cart ms=273\n2025-06-25 10:20:00 ERROR user=1080 path=/login ms=310\n2025-06-26 10:21:00 INFO user=1081 path=/api/orders ms=347\n2025-06-27 10:22:00 WARN user=1082 path=/api/cart ms=384\n2025-06-28 10:23:00 ERROR user=1083 path=/login ms=421\n2025-06-01 10:24:00 INFO user=1084 path=/api/orders ms=458\n2025-06-02 10:25:00 WARN user=1085 path=/api/cart ms=495\n2025-06-03 10:26:00 ERROR user=1086 path=/login ms=532\n2025-06-04 10:27:00 INFO user=1087 path=/api/orders ms=569\n2025-06-05 10:28:00 WARN user=1088 path=/api/cart ms=606\n2025-06-06 10:29:00 ERROR user=1089 path=/login ms=643\n2025-06-07 10:30:00 INFO user=1090 path=/api/orders ms=680\n2025-06-08 10:31:00 WARN user=1091 path=/api/cart ms=717\n2025-06-09 10:32:00 ERROR user=1092 path=/login ms=754\n2025-06-10 10:33:00 INFO user=1093 path=/api/orders ms=791\n2025-06-11 10:34:00 WARN user=1094 path=/api/cart ms=828\n2025-06-12 10:35:00 ERROR user=1095 path=/login ms=865\n2025-06-13 10:36:00 INFO user=1096 path=/api/orders ms=902\n2025-06-14 10:37:00 WARN user=1097 path=/api/cart ms=939\n2025-06-15 10:38:00 ERROR user=1098 path=/login ms=76\n2025-06-16 10:39:00 INFO user=1099 path=/api/orders ms=113\n2025-06-17 10:40:00 WARN user=1100 path=/api/cart ms=150\n2025-06-18 10:41:00 ERROR user=1101 path=/login ms=187\n2025-06-19 10:42:00 INFO user=1102 path=/api/orders ms=224\n2025-06-20 10:43:00 WARN user=1103 path=/api/cart ms=261\n2025-06-21 10:44:00 ERROR user=1104 path=/login ms=298\n2025-06-22 10:45:00 INFO user=1105 path=/api/orders ms=335\n2025-06-23 10:46:00 WARN user=1106 path=/api/cart ms=372\n2025-06-24 10:47:00 ERROR user=1107 path=/login ms=409\n2025-06-25 10:48:00 INFO user=1108 path=/api/orders ms=446\n2025-06-26 10:49:00 WARN user=1109 path=/api/cart ms=483\n2025-06-27 10:50:00 ERROR user=1110 path=/login ms=520\n2025-06-28 10:51:00 INFO user=1111 path=/api/orders ms=557\n2025-06-01 10:52:00 WARN user=1112 path=/api/cart ms=594\n2025-06-02 10:53:00 ERROR user=1113 path=/login ms=631\n2025-06-03 10:54:00 INFO user=1114 path=/api/orders ms=668\n2025-06-04 10:55:00 WARN user=1115 path=/api/cart ms=705\n2025-06-05 10:56:00 ERROR user=1116 path=/login ms=742\n2025-06-06 10:57:00 INFO user=1117 path=/api/orders ms=779\n2025-06-07 10:58:00 WARN user=1118 path=/api/cart ms=816\n2025-06-08 10:59:00 ERROR user=1119 path=/login ms=853\n2025-06-09 10:00:00 INFO user=1120 path=/api/orders ms=890\n2025-06-10 10:01:00 WARN user=1121 path=/api/cart ms=927\n2025-06-11 10:02:00 ERROR user=1122 path=/login ms=64\n2025-06-12 10:03:00 INFO user=1123 path=/api/orders ms=101\n2025-06-13 10:04:00 WARN user=1124 path=/api/cart ms=138\n2025-06-14 10:05:00 ERROR user=1125 path=/login ms=175\n2025-06-15 10:06:00 INFO user=1126 path=/api/orders ms=212\n2025-06-16 10:07:00 WARN user=1127 path=/api/cart ms=249\n2025-06-17 10:08:00 ERROR user=1128 path=/login ms=286\n2025-06-18 10:09:00 INFO user=1129 path=/api/orders ms=323\n2025-06-19 10:10:00 WARN user=1130 path=/api/cart ms=360\n2025-06-20 10:11:00 ERROR user=1131 path=/login ms=397\n2025-06-21 10:12:00 INFO user=1132 path=/api/orders ms=434\n2025-06-22 10:13:00 WARN user=1133 path=/api/cart ms=471\n2025-06-23 10:14:00 ERROR user=1134 path=/login ms=508\n2025-06-24 10:15:00 INFO user=1135 path=/api/orders ms=545\n2025-06-25 10:16:00 WARN user=1136 path=/api/cart ms=582\n2025-06-26 10:17:00 ERROR user=1137 path=/login ms=619\n2025-06-27 10:18:00 INFO user=1138 path=/api/orders ms=656\n2025-06-28 10:19:00 WARN user=1139 path=/api/cart ms=693\n2025-06-01 10:20:00 ERROR user=1140 path=/login ms=730\n2025-06-02 10:21:00 INFO user=1141 path=/api/orders ms=767\n2025-06-03 10:22:00 WARN user=1142 path=/api/cart ms=804\n2025-06-04 10:23:00 ERROR user=1143 path=/login ms=841\n2025-06-05 10:24:00 INFO user=1144 path=/api/orders ms=878\n2025-06-06 10:25:00 WARN user=1145 path=/api/cart ms=915\n2025-06-07 10:26:00 ERROR user=1146 path=/login ms=52\n2025-06-08 10:27:00 INFO user=1147 path=/api/orders ms=89\n2025-06-09 10:28:00 WARN user=1148 path=/api/cart ms=126\n2025-06-10 10:29:00 ERROR user=1149 path=/login ms=163\n2025-06-11 10:30:00 INFO user=1150 path=/api/orders ms=200\n2025-06-12 10:31:00 WARN user=1151 path=/api/cart ms=237\n2025-06-13 10:32:00 ERROR user=1152 path=/login ms=274\n2025-06-14 10:33:00 INFO user=1153 path=/api/orders ms=311\n2025-06-15 10:34:00 WARN user=1154 path=/api/cart ms=348\n2025-06-16 10:35:00 ERROR user=1155 path=/login ms=385\n2025-06-17 10:36:00 INFO user=1156 path=/api/orders ms=422\n2025-06-18 10:37:00 WARN user=1157 path=/api/cart ms=459\n2025-06-19 10:38:00 ERROR user=1158 path=/login ms=496\n2025-06-20 10:39:00 INFO user=1159 path=/api/orders ms=533\n2025-06-21 10:40:00 WARN user=1160 path=/api/cart ms=570\n2025-06-22 10:41:00 ERROR user=1161 path=/login ms=607\n2025-06-23 10:42:00 INFO user=1162 path=/api/orders ms=644\n2025-06-24 10:43:00 WARN user=1163 path=/api/cart ms=681\n2025-06-25 10:44:00 ERROR user=1164 path=/login ms=718\n2025-06-26 10:45:00 INFO user=1165 path=/api/orders ms=755\n2025-06-27 10:46:00 WARN user=1166 path=/api/cart ms=792\n2025-06-28 10:47:00 ERROR user=1167 path=/login ms=829\n2025-06-01 10:48:00 INFO user=1168 path=/api/orders ms=866\n2025-06-02 10:49:00 WARN user=1169 path=/api/cart ms=903\n2025-06-03 10:50:00 ERROR user=1170 path=/login ms=940\n2025-06-04 10:51:00 INFO user=1171 path=/api/orders ms=77\n2025-06-05 10:52:00 WARN user=1172 path=/api/cart ms=114\n2025-06-06 10:53:00 ERROR user=1173 path=/login ms=151\n2025-06-07 10:54:00 INFO user=1174 path=/api/orders ms=188\n2025-06-08 10:55:00 WARN user=1175 path=/api/cart ms=225\n2025-06-09 10:56:00 ERROR user=1176 path=/login ms=262\n2025-06-10 10:57:00 INFO user=1177 path=/api/orders ms=299\n2025-06-11 10:58:00 WARN user=1178 path=/api/cart ms=336\n2025-06-12 10:59:00 ERROR user=1179 path=/login ms=373\n2025-06-13 10:00:00 INFO user=1180 path=/api/orders ms=410\n2025-06-14 10:01:00 WARN user=1181 path=/api/cart ms=447\n2025-06-15 10:02:00 ERROR user=1182 path=/login ms=484\n2025-06-16 10:03:00 INFO user=1183 path=/api/orders ms=521\n2025-06-17 10:04:00 WARN user=1184 path=/api/cart ms=558\n2025-06-18 10:05:00 ERROR user=1185 path=/login ms=595\n2025-06-19 10:06:00 INFO user=1186 path=/api/orders ms=632\n2025-06-20 10:07:00 WARN user=1187 path=/api/cart ms=669\n2025-06-21 10:08:00 ERROR user=1188 path=/login ms=706\n2025-06-22 10:09:00 INFO user=1189 path=/api/orders ms=743\n2025-06-23 10:10:00 WARN user=1190 path=/api/cart ms=780\n2025-06-24 10:11:00 ERROR user=1191 path=/login ms=817\n2025-06-25 10:12:00 INFO user=1192 path=/api/orders ms=854\n2025-06-26 10:13:00 WARN user=1193 path=/api/cart ms=891\n2025-06-27 10:14:00 ERROR user=1194 path=/login ms=928\n2025-06-28 10:15:00 INFO user=1195 path=/api/orders ms=65\n2025-06-01 10:16:00 WARN user=1196 path=/api/cart ms=102\n2025-06-02 10:17:00 ERROR user=1197 path=/login ms=139\n2025-06-03 10:18:00 INFO user=1198 path=/api/orders ms=176\n2025-06-04 10:19:00 WARN user=1199 path=/api/cart ms=213"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tdd",
+   "want": "tdd|test|red.green|unit test|coverage",
+   "convs": [
+    {
+     "lang": "de",
+     "ctx": [],
+     "p": "Bevor ich price.js anfasse: schreib zuerst Tests, die das jetzige Verhalten festhalten",
+     "files": {
+      "price.js": "export function finalPrice(cart, user) {\n  let sum = 0;\n  for (const it of cart) sum += it.price * it.qty;\n  if (user.isMember) sum = sum * 0.95;\n  if (sum >= 50000) return sum;\n  return sum + 3000;\n}\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e2e",
+   "want": "playwright|browser|e2e|end-to-end|webapp test|cypress|selenium",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "회원가입부터 결제까지 브라우저로 자동 점검하는 테스트 만들어줘",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "refactor",
+   "want": "refactor|clean code|restructur|simplif|technical debt",
+   "convs": [
+    {
+     "lang": "es",
+     "ctx": [],
+     "p": "order_manager.py está hecho un lío; reorganízalo sin cambiar lo que hace",
+     "files": {
+      "order_manager.py": "class OrderManager:\n    def __init__(self, db, mailer, logger):\n        self.db = db; self.mailer = mailer; self.logger = logger\n    def create_order(self, user_id, items):\n        total = 0\n        for i in items:\n            total += i[\"price\"] * i[\"qty\"]\n        if total > 1000:\n            total = total * 0.9\n        oid = self.db.insert(\"orders\", {\"user\": user_id, \"total\": total})\n        self.mailer.send(self.db.get(\"users\", user_id)[\"email\"], \"Order %s\" % oid)\n        self.logger.info(\"order %s\" % oid)\n        return oid\n    def refund(self, order_id): ...\n    def export_csv(self, path):\n        rows = self.db.all(\"orders\")\n        f = open(path, \"w\")\n        for r in rows:\n            f.write(\"%s,%s,%s\\n\" % (r[\"id\"], r[\"user\"], r[\"total\"]))\n    def send_weekly_report(self): ...\n    def apply_coupon(self, order_id, code):\n        if code == \"WELCOME10\": return 0.1\n        if code == \"VIP20\": return 0.2\n    def calc_tax(self, total, country):\n        if country == \"DE\": return total * 0.19\n        if country == \"FR\": return total * 0.2\n        return 0\n    def render_invoice_html(self, order_id): ...\n    def sync_inventory(self): ...\n    def cleanup_old_orders(self): ...\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "git",
+   "want": "commit|pull request|pr |git|changelog",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Write a CHANGELOG entry and a conventional commit message for adding coupon support",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "database",
+   "want": "sql|database|postgres|mysql|schema|query|orm|prisma|supabase",
+   "convs": [
+    {
+     "lang": "ja",
+     "ctx": [],
+     "p": "在庫管理アプリのテーブル設計をして。商品、倉庫、入出庫履歴がある",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "deploy",
+   "want": "deploy|vercel|docker|kubernetes|ci|cd|aws|cloud|devops|wrangler",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Set up GitHub Actions to build and deploy our Node API to a server on every push to main",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "want": "security|vulnerab|owasp|audit|pentest|secret|harden",
+   "convs": [
+    {
+     "lang": "de",
+     "ctx": [],
+     "p": "Prüf app.js auf Sicherheitslücken, bevor wir live gehen",
+     "files": {
+      "app.js": "const express = require(\"express\");\nconst app = express();\nconst STRIPE_KEY = \"sk_live_51Hx_REDACTED_EXAMPLE\";\napp.use(express.json());\napp.post(\"/login\", (req, res) => {\n  const { user, pass } = req.body;\n  db.query(`SELECT * FROM users WHERE name='${user}' AND pass='${pass}'`, (e, r) => res.json(r));\n});\napp.get(\"/file\", (req, res) => res.sendFile(__dirname + \"/uploads/\" + req.query.name));\napp.listen(3000);\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "perf",
+   "want": "performance|optimi|latency|speed|profil|lighthouse|web vitals",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "report.py takes hours on big inputs. Make it fast",
+     "files": {
+      "report.py": "import csv, json\n\ndef build_report(orders_path, users_path):\n    users = list(csv.DictReader(open(users_path)))\n    out = []\n    for o in csv.DictReader(open(orders_path)):\n        for u in users:\n            if u[\"id\"] == o[\"user_id\"]:\n                out.append({**o, \"name\": u[\"name\"]})\n        out = sorted(out, key=lambda r: r[\"created_at\"])\n    return json.dumps(out)\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dataviz",
+   "want": "chart|visuali|plot|graph|dashboard|data analy|dataviz|pandas",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "churn.csv로 이탈률 추이 대시보드 만들어줘",
+     "files": {
+      "churn.csv": "month,active_customers,churned\n2021-01,1200,40\n2021-02,1218,47\n2021-03,1236,54\n2021-04,1254,61\n2021-05,1272,45\n2021-06,1290,52\n2021-07,1308,59\n2021-08,1326,43\n2021-09,1344,50\n2021-10,1362,57\n2021-11,1380,41\n2021-12,1398,48\n2022-01,1416,55\n2022-02,1434,62\n2022-03,1452,46\n2022-04,1470,53\n2022-05,1488,60\n2022-06,1506,44\n2022-07,1524,51\n2022-08,1542,58\n2022-09,1560,42\n2022-10,1578,49\n2022-11,1596,56\n2022-12,1614,40\n2023-01,1632,47\n2023-02,1650,54\n2023-03,1668,61\n2023-04,1686,45\n2023-05,1704,52\n2023-06,1722,59\n2023-07,1740,43\n2023-08,1758,50\n2023-09,1776,57\n2023-10,1794,41\n2023-11,1812,48\n2023-12,1830,55\n2024-01,1848,62\n2024-02,1866,46\n2024-03,1884,53\n2024-04,1902,60\n2024-05,1920,44\n2024-06,1938,51\n2024-07,1956,58\n2024-08,1974,42\n2024-09,1992,49\n2024-10,2010,56\n2024-11,2028,40\n2024-12,2046,47\n2025-01,2064,54\n2025-02,2082,61\n2025-03,2100,45\n2025-04,2118,52\n2025-05,2136,59\n2025-06,2154,43\n2025-07,2172,50\n2025-08,2190,57\n2025-09,2208,41\n2025-10,2226,48\n2025-11,2244,55\n2025-12,2262,62"
+     }
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "want": "research|paper|literature|academic|arxiv|scholar|citation|deep research",
+   "convs": [
+    {
+     "lang": "fr",
+     "ctx": [],
+     "p": "Fais une revue de la littérature récente sur l'apprentissage par renforcement en robotique, avec références",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "seo",
+   "want": "seo|marketing|copywriting|copy|ad|landing|conversion|brand",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Our blog gets almost no Google traffic. Fix our SEO",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "outreach",
+   "want": "email|outreach|cold|sales|lead|prospect",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "투자자들한테 보낼 첫 콜드메일이랑 후속 메일 써줘. 우리는 B2B SaaS야",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "resume",
+   "want": "resume|cv|cover letter|career|job|interview",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Here's my CV in cv.txt. Write a cover letter for a fintech analyst role",
+     "files": {
+      "cv.txt": "Marta Rossi\nJunior accountant, 2 years. Excel, SAP basics. Did month-end closing for 3 subsidiaries. Reduced closing time from 8 to 5 days.\nHobbies: hiking, cooking.\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prd",
+   "want": "prd|product requirement|spec|product manag|roadmap|user stor",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "구독 결제 기능 기획서 써줘. 개발팀이 바로 볼 수 있게 유저 스토리 포함",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "trading",
+   "want": "stock|trading|invest|financ|backtest|portfolio|market",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Backtest a 60/40 stock-bond portfolio with yearly rebalancing over the last 20 years",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "youtube",
+   "want": "youtube|transcript|video summar|subtitle",
+   "convs": [
+    {
+     "lang": "es",
+     "ctx": [],
+     "p": "Resúmeme este video: https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "scraping",
+   "want": "scrap|crawl|extract|browser|web data|firecrawl",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "쿠팡에서 '무선 이어폰' 검색 결과 상품명이랑 가격 다 긁어와줘",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "mcp",
+   "want": "mcp|model context protocol|server|integration|tool",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "우리 노션 문서를 Claude가 검색할 수 있게 MCP 서버 만들어줘",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "debate",
+   "want": "debate|council|perspective|persona|devil|panel|roundtable|multi-agent|deliberat|arena|red team",
+   "convs": [
+    {
+     "lang": "ja",
+     "ctx": [],
+     "p": "リモートワーク継続か出社回帰か、経営者・社員・人事の立場で議論させて結論を出して",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "want": "contract|legal|law|clause|nda|agreement|terms|compliance",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Check contract.txt and tell me which clauses I should push back on",
+     "files": {
+      "contract.txt": "SERVICE AGREEMENT (draft)\n1. Term. This agreement renews automatically for successive 3-year terms unless cancelled 180 days before renewal.\n2. Fees. Provider may change fees at any time with notice by email.\n3. Liability. Client's liability is unlimited. Provider's total liability is capped at one month of fees.\n4. IP. All work product, including Client's pre-existing materials provided to Provider, becomes Provider's property.\n5. Termination. Provider may terminate for convenience with 7 days notice. Client may terminate only for material breach.\n6. Governing law. Laws of the Cayman Islands; disputes in Provider's chosen venue.\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iac",
+   "want": "terraform|infrastructure|iac|pulumi|cloudformation|devops|aws|cloud",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Turn infra.sh into Terraform so we can recreate staging reliably",
+     "files": {
+      "infra.sh": "#!/bin/bash\n# creates our staging box by hand\naws ec2 run-instances --image-id ami-0abc --instance-type t3.medium --key-name deploy\naws rds create-db-instance --db-instance-identifier staging-db --engine postgres --db-instance-class db.t3.micro\naws s3 mb s3://acme-staging-assets\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "readme",
+   "want": "readme|documentation|docs|technical writ",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "이 프로젝트 README를 처음 온 개발자가 바로 따라할 수 있게 써줘",
+     "files": {
+      "etl.py": "import pandas as pd\norders = pd.read_csv(\"orders.csv\")\nusers = pd.read_csv(\"users.csv\")\ndf = orders.merge(users, on=\"user_id\")\ndf.to_csv(\"report.csv\")\n# run by hand every morning\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shell",
+   "want": "shell|bash|script|cli|automat|cron",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Write a bash script that backs up our Postgres database nightly and keeps 7 days",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "newsletter",
+   "want": "newsletter|email|marketing|copy|content",
+   "convs": [
+    {
+     "lang": "de",
+     "ctx": [],
+     "p": "Schreib unseren monatlichen Kunden-Newsletter über die neuen Funktionen",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "figma",
+   "want": "figma|design|ui|frontend|component|tailwind|react",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Turn our Figma mockup of the pricing page into React components",
+     "files": {}
+    }
+   ]
+  },
+  {
+   "id": "etl",
+   "want": "etl|pipeline|airflow|dbt|data engineer|orchestr|schedul",
+   "convs": [
+    {
+     "lang": "zh",
+     "ctx": [],
+     "p": "etl.py 每天手动跑太麻烦，帮我改成定时自动运行的数据管道",
+     "files": {
+      "etl.py": "import pandas as pd\norders = pd.read_csv(\"orders.csv\")\nusers = pd.read_csv(\"users.csv\")\ndf = orders.merge(users, on=\"user_id\")\ndf.to_csv(\"report.csv\")\n# run by hand every morning\n"
+     }
+    }
+   ]
+  }
+ ],
+ "negatives": [
+  {
+   "lang": "en",
+   "ctx": [],
+   "p": "lol ok",
+   "files": {}
+  },
+  {
+   "lang": "ko",
+   "ctx": [],
+   "p": "고마워! 덕분에 살았다",
+   "files": {}
+  },
+  {
+   "lang": "es",
+   "ctx": [],
+   "p": "¿Qué hora es en Tokio?",
+   "files": {}
+  },
+  {
+   "lang": "ja",
+   "ctx": [],
+   "p": "おはよう",
+   "files": {}
+  },
+  {
+   "lang": "de",
+   "ctx": [],
+   "p": "Danke, passt so",
+   "files": {}
+  },
+  {
+   "lang": "zh",
+   "ctx": [
+    "推荐一部电影",
+    "可以看《流浪地球》"
+   ],
+   "p": "好的谢谢",
+   "files": {}
+  },
+  {
+   "lang": "fr",
+   "ctx": [],
+   "p": "Haha c'est drôle",
+   "files": {}
+  },
+  {
+   "lang": "pt",
+   "ctx": [],
+   "p": "obrigado!",
+   "files": {}
+  }
+ ]
+}

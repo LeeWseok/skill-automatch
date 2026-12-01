@@ -181,7 +181,7 @@ function handleMatch(args, ctx) {
   } else {
     lines.push(query ? 'no installed skill matches the query well enough; nothing was applied' : 'no query given; nothing was applied');
     lines.push(
-      'catalog search: run the skill-automatch:find-skill skill now. Base its English keywords on what the user is working on in this conversation (and the query, if any). Show the best 1-3 results as unreviewed suggestions with repository, stars and link. If an installed skill in your skill list fits better, say so. Never install anything.'
+      'catalog search: run the skill-automatch:find-skill skill now. Base its English keywords on what the user is working on in this conversation (and the query, if any). Show the best 1-3 results as unreviewed suggestions with repository, stars, link and the install command the user can run themselves. If an installed skill in your skill list fits better, say so. Never install anything.'
     );
   }
   return { profile: p, text: wrap([...lines, ...statusLines(p, ctx)]) };

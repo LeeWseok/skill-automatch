@@ -1,6 +1,6 @@
 ---
 name: match
-description: Find the skill that best fits what you are working on. Uses an installed skill if one fits; otherwise searches about 75,000 public skills and suggests the best ones without installing anything.
+description: Find the skill that best fits what you are working on. Uses an installed skill if one fits; otherwise searches about 74,000 public skills and suggests the best ones without installing anything.
 argument-hint: "[what you need]"
 disable-model-invocation: true
 ---

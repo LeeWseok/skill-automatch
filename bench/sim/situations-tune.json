@@ -1,0 +1,133 @@
+{
+ "note": "Tuning panel (not used for evaluation)",
+ "situations": [
+  {
+   "id": "pdf",
+   "want": "pdf|markitdown|document extract|ocr",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Extract the totals from the invoice PDFs here into a table",
+     "files": {
+      "a.pdf": "@fx/invoice-0412.pdf",
+      "b.pdf": "@fx/invoice-0419.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "want": "meeting|minutes|notes|transcript|summar",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Turn notes.txt into proper minutes with action items",
+     "files": {
+      "notes.txt": "[10:02] 민수: 다음 달 출시 일정 다시 봐야 할 것 같아요. 결제 모듈 QA가 밀렸어요.\n[10:04] 지영: QA는 제가 이번 주 금요일까지 끝낼게요.\n[10:05] 현우: 그럼 출시는 6월 20일로 미루는 걸로 하죠. 마케팅 쪽에는 제가 알릴게요.\n[10:09] 민수: 앱스토어 스크린샷도 새로 필요해요. 디자인팀에 요청은 누가 하죠?\n[10:10] 지영: 제가 할게요. 다음 주 화요일까지 받을게요.\n[10:14] 현우: 가격 정책은 아직 결론 안 났으니 다음 회의 안건으로 넘깁시다.\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "codereview",
+   "want": "review|code quality|lint|audit|best practice",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "pr.diff 좀 봐줘. 머지해도 될까?",
+     "files": {
+      "pr.diff": "diff --git a/api/users.js b/api/users.js\n--- a/api/users.js\n+++ b/api/users.js\n@@ -10,6 +10,14 @@ router.get('/users/:id', async (req, res) => {\n   res.json(user);\n });\n+\n+router.get('/users/search', async (req, res) => {\n+  const q = req.query.q;\n+  const rows = await db.query(\"SELECT * FROM users WHERE name LIKE '%\" + q + \"%'\");\n+  res.json(rows);\n+});\n+\n+router.delete('/users/:id', async (req, res) => { await db.query('DELETE FROM users WHERE id = ' + req.params.id); res.send('ok'); });\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "debug",
+   "want": "debug|troubleshoot|root cause|diagnos|error|bug|incident",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "load_upload in upload.py silently returns nothing for some files, see app.log. Find out why",
+     "files": {
+      "upload.py": "import pandas as pd\n\ndef load_upload(path):\n    df = pd.read_excel(path)\n    df.columns = [\"date\", \"item\", \"qty\", \"price\"]\n    df[\"date\"] = pd.to_datetime(df[\"date\"], format=\"%Y-%m-%d\")\n    return df[df[\"qty\"] > 0]\n",
+      "app.log": "2025-05-02 10:11:03 INFO upload start file=sales_may.xlsx rows=0\n2025-05-02 10:11:03 INFO upload done inserted=0\n2025-05-02 10:15:40 INFO upload start file=sales_april.xlsx rows=412\n2025-05-02 10:15:41 INFO upload done inserted=412\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refactor",
+   "want": "refactor|clean code|restructur|simplif|technical debt",
+   "convs": [
+    {
+     "lang": "ja",
+     "ctx": [],
+     "p": "order_manager.py を責務ごとに分割して読みやすくして。動作は変えないで",
+     "files": {
+      "order_manager.py": "class OrderManager:\n    def __init__(self, db, mailer, logger):\n        self.db = db; self.mailer = mailer; self.logger = logger\n    def create_order(self, user_id, items):\n        total = 0\n        for i in items:\n            total += i[\"price\"] * i[\"qty\"]\n        if total > 1000:\n            total = total * 0.9\n        oid = self.db.insert(\"orders\", {\"user\": user_id, \"total\": total})\n        self.mailer.send(self.db.get(\"users\", user_id)[\"email\"], \"Order %s\" % oid)\n        self.logger.info(\"order %s\" % oid)\n        return oid\n    def refund(self, order_id): ...\n    def export_csv(self, path):\n        rows = self.db.all(\"orders\")\n        f = open(path, \"w\")\n        for r in rows:\n            f.write(\"%s,%s,%s\\n\" % (r[\"id\"], r[\"user\"], r[\"total\"]))\n    def send_weekly_report(self): ...\n    def apply_coupon(self, order_id, code):\n        if code == \"WELCOME10\": return 0.1\n        if code == \"VIP20\": return 0.2\n    def calc_tax(self, total, country):\n        if country == \"DE\": return total * 0.19\n        if country == \"FR\": return total * 0.2\n        return 0\n    def render_invoice_html(self, order_id): ...\n    def sync_inventory(self): ...\n    def cleanup_old_orders(self): ...\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "want": "security|vulnerab|owasp|audit|pentest|secret|harden",
+   "convs": [
+    {
+     "lang": "ko",
+     "ctx": [],
+     "p": "server.js 보안 취약점 점검해줘",
+     "files": {
+      "server.js": "const express = require(\"express\");\nconst app = express();\nconst STRIPE_KEY = \"sk_live_51Hx_REDACTED_EXAMPLE\";\napp.use(express.json());\napp.post(\"/login\", (req, res) => {\n  const { user, pass } = req.body;\n  db.query(`SELECT * FROM users WHERE name='${user}' AND pass='${pass}'`, (e, r) => res.json(r));\n});\napp.get(\"/file\", (req, res) => res.sendFile(__dirname + \"/uploads/\" + req.query.name));\napp.listen(3000);\n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dataviz",
+   "want": "chart|visuali|plot|graph|dashboard|data analy|dataviz|pandas",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Make charts from data.csv showing the churn trend",
+     "files": {
+      "data.csv": "month,active_customers,churned\n2021-01,1200,40\n2021-02,1218,47\n2021-03,1236,54\n2021-04,1254,61\n2021-05,1272,45\n2021-06,1290,52\n2021-07,1308,59\n2021-08,1326,43\n2021-09,1344,50\n2021-10,1362,57\n2021-11,1380,41\n2021-12,1398,48\n2022-01,1416,55\n2022-02,1434,62\n2022-03,1452,46\n2022-04,1470,53\n2022-05,1488,60\n2022-06,1506,44\n2022-07,1524,51\n2022-08,1542,58\n2022-09,1560,42\n2022-10,1578,49\n2022-11,1596,56\n2022-12,1614,40\n2023-01,1632,47\n2023-02,1650,54\n2023-03,1668,61\n2023-04,1686,45\n2023-05,1704,52\n2023-06,1722,59\n2023-07,1740,43\n2023-08,1758,50\n2023-09,1776,57\n2023-10,1794,41\n2023-11,1812,48\n2023-12,1830,55\n2024-01,1848,62\n2024-02,1866,46\n2024-03,1884,53\n2024-04,1902,60\n2024-05,1920,44\n2024-06,1938,51\n2024-07,1956,58\n2024-08,1974,42\n2024-09,1992,49\n2024-10,2010,56\n2024-11,2028,40\n2024-12,2046,47\n2025-01,2064,54\n2025-02,2082,61\n2025-03,2100,45\n2025-04,2118,52\n2025-05,2136,59\n2025-06,2154,43\n2025-07,2172,50\n2025-08,2190,57\n2025-09,2208,41\n2025-10,2226,48\n2025-11,2244,55\n2025-12,2262,62"
+     }
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "want": "contract|legal|law|clause|nda|agreement|terms|compliance",
+   "convs": [
+    {
+     "lang": "en",
+     "ctx": [],
+     "p": "Go through agreement.txt and flag the risky clauses for us",
+     "files": {
+      "agreement.txt": "SERVICE AGREEMENT (draft)\n1. Term. This agreement renews automatically for successive 3-year terms unless cancelled 180 days before renewal.\n2. Fees. Provider may change fees at any time with notice by email.\n3. Liability. Client's liability is unlimited. Provider's total liability is capped at one month of fees.\n4. IP. All work product, including Client's pre-existing materials provided to Provider, becomes Provider's property.\n5. Termination. Provider may terminate for convenience with 7 days notice. Client may terminate only for material breach.\n6. Governing law. Laws of the Cayman Islands; disputes in Provider's chosen venue.\n"
+     }
+    }
+   ]
+  }
+ ],
+ "negatives": [
+  {
+   "lang": "en",
+   "ctx": [],
+   "p": "thanks, that's all",
+   "files": {}
+  },
+  {
+   "lang": "ko",
+   "ctx": [],
+   "p": "ㅋㅋ 고마워",
+   "files": {}
+  }
+ ]
+}

@@ -17,7 +17,7 @@ for (const c of cases) {
   const t = Date.now();
   // replay earlier user messages first so the session state matches a real conversation
   for (const m of [...c.ctx, c.p]) {
-    const o = execFileSync('node', ['/home/user/room-router/scripts/on-prompt.js'], { input: JSON.stringify({ session_id: 'kw-' + c.id, prompt: m, cwd: '/tmp' }), env: { ...process.env, CLAUDE_PLUGIN_DATA: data, CLAUDE_CONFIG_DIR: cfg } }).toString();
+    const o = execFileSync('node', [path.join(__dirname, '..', '..', 'scripts', 'on-prompt.js')], { input: JSON.stringify({ session_id: 'kw-' + c.id, prompt: m, cwd: '/tmp' }), env: { ...process.env, CLAUDE_PLUGIN_DATA: data, CLAUDE_CONFIG_DIR: cfg } }).toString();
     if (m === c.p && o) try { msg = JSON.parse(o).systemMessage || ''; } catch (_) {}
   }
   const ms = Date.now() - t;

@@ -1,13 +1,20 @@
 {
   "name": "skill-automatch",
-  "version": "0.3.3",
-  "description": "Matches skills to the conversation: suggests installed or public GitHub skills that fit the current task, and applies whitelisted efficiency rules that fit the session's purpose. Never installs anything.",
+  "version": "0.4.0",
+  "description": "Finds the agent skill that fits what you are doing: searches an offline catalog of 73,704 public GitHub skills (100+ star repositories) when a new task starts and suggests one in a line, in your language. Never installs anything.",
+  "author": {
+    "name": "LEE"
+  },
   "license": "MIT",
   "keywords": [
-    "efficiency",
-    "tokens",
-    "hooks",
-    "router"
+    "skills",
+    "agent-skills",
+    "skill-discovery",
+    "skill-search",
+    "recommendation",
+    "multilingual",
+    "offline",
+    "hooks"
   ],
   "engines": {
     "node": ">=18"

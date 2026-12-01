@@ -1,6 +1,6 @@
 {
   "name": "skill-automatch",
-  "description": "Automatic skill matching for Claude Code",
+  "description": "Find the agent skill that fits what you are doing",
   "owner": {
     "name": "skill-automatch maintainers"
   },
@@ -8,7 +8,7 @@
     {
       "name": "skill-automatch",
       "source": "./",
-      "description": "Suggests installed or public skills that fit the current task and applies efficiency rules that fit the session's purpose."
+      "description": "Suggests an installed or public GitHub skill that fits the current task, from an offline catalog of 73,704 skills. Never installs anything."
     }
   ]
 }

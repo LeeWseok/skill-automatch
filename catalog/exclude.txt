@@ -1,0 +1,2 @@
+# Skills left out of the catalog at their authors' request.
+# One "owner/repo" or "owner/repo/path/to/skill" per line.

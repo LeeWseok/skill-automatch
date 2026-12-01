@@ -13,3 +13,9 @@ skill-automatch contains no code or text copied from other projects. Its rule ca
 skill-automatch never installs these projects. When one is already installed, skill-automatch uses it instead of its own card (see README).
 
 If a future version copies any text or code from these projects, the original copyright notice and license (for Apache-2.0, the full license text and any NOTICE content) must be added here.
+
+## Skill catalog
+
+`catalog/index.json.gz` lists public skills found on GitHub. For each skill it stores the skill's name, repository, path, the commit that was read, the repository's star count and license as reported by GitHub, the first 160 characters of the skill's description, and search terms taken from its name, description and headings. The descriptions are the skill authors' own words and remain under their own licenses; skills whose repository has no license GitHub can detect are marked "license not stated". No skill code or full skill text is included.
+
+Skill authors who want their skill removed from the catalog can open an issue in this repository; it is added to `catalog/exclude.txt` and dropped from the next build.

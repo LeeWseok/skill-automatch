@@ -9,6 +9,7 @@ const { detectIntents } = require('./intents');
 const { findSkill } = require('./installed');
 const { truncateToBudget } = require('./tokens');
 const { recommend } = require('./recommend');
+const { currentTurn } = require('./transcript');
 const fs = require('fs');
 const path = require('path');
 
@@ -116,4 +117,36 @@ function onCompact(input, opts = {}) {
   return text;
 }
 
-module.exports = { onPrompt, onCompact, loadCapabilities };
+// Stop. Model mode only. After searching, Claude records its choice with `find.js --pick n`. Claude
+// often forgot to write the suggestion by the end of a long turn, and asking it again made it repeat its
+// answer, so the hook shows the picked skill itself, as a one-line notice to the user (Claude does not
+// see it). Nothing is shown when Claude picked none or already wrote a skill link.
+const NOTICE = {
+  en: 'skill-automatch: a public skill that may fit this task: {s}. Not reviewed by skill-automatch; nothing was installed. {u}',
+  ko: 'skill-automatch: 이 작업에 맞을 수 있는 공개 스킬: {s}. skill-automatch가 검토하지 않았고, 설치한 것은 없습니다. {u}',
+  ja: 'skill-automatch: この作業に合いそうな公開スキル: {s}。skill-automatch は内容を確認しておらず、何もインストールしていません。 {u}',
+  zh: 'skill-automatch：可能适合这项任务的公开技能：{s}。skill-automatch 未审查该技能，也没有安装任何内容。 {u}',
+  es: 'skill-automatch: una skill pública que puede servir para esta tarea: {s}. skill-automatch no la ha revisado y no se instaló nada. {u}',
+  de: 'skill-automatch: ein öffentlicher Skill, der zu dieser Aufgabe passen könnte: {s}. Nicht von skill-automatch geprüft; nichts wurde installiert. {u}',
+  fr: "skill-automatch : un skill public qui pourrait convenir à cette tâche : {s}. Non vérifié par skill-automatch ; rien n'a été installé. {u}",
+  pt: 'skill-automatch: uma skill pública que pode servir para esta tarefa: {s}. Não revisada pelo skill-automatch; nada foi instalado. {u}',
+  it: 'skill-automatch: una skill pubblica che potrebbe servire per questa attività: {s}. Non verificata da skill-automatch; non è stato installato nulla. {u}',
+};
+const clean = (t, n) => String(t).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, n);
+
+// Returns the notice for the user, or '' for none.
+function onStop(input, opts = {}) {
+  const sid = input && input.session_id;
+  if (!sid || input.stop_hook_active) return '';
+  const ctx = context(input, opts);
+  if (ctx.cfg.public_mode !== 'model' || !ctx.cfg.public_suggestions || !ctx.cfg.capabilities) return '';
+  const p = profiles.load(sid, ctx.dDir);
+  if (p && p.cap_on === false) return '';
+  const t = currentTurn(ctx.transcriptPath);
+  if (!t.picked || t.mentioned) return '';
+  // The link goes last, with no punctuation after it, so terminals keep it clickable.
+  const s = `${clean(t.picked.name, 80)} (${clean(t.picked.repo, 100)}, ★${t.picked.stars.toLocaleString('en-US')})`;
+  return (NOTICE[t.lang] || NOTICE.en).replace('{s}', s).replace('{u}', clean(t.picked.url, 300));
+}
+
+module.exports = { onPrompt, onCompact, onStop, loadCapabilities };

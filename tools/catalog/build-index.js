@@ -14,6 +14,12 @@ const DIR = path.join(__dirname, '..', '..', 'catalog');
 function main() {
   const srcs = process.argv.length > 2 ? process.argv.slice(2) : [path.join(DIR, 'skills.jsonl')];
   const rows = srcs.flatMap((src) => fs.readFileSync(src, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+  // Skills their authors asked to leave out: one "owner/repo" or "owner/repo/path/to/skill" per line.
+  const exclude = fs.existsSync(path.join(DIR, 'exclude.txt'))
+    ? fs.readFileSync(path.join(DIR, 'exclude.txt'), 'utf8').split('\n').map((l) => l.trim().toLowerCase()).filter((l) => l && !l.startsWith('#'))
+    : [];
+  const excluded = (r) => exclude.some((e) => e === r.repo.toLowerCase() || `${r.repo}/${path.posix.dirname(r.path)}`.toLowerCase().startsWith(e));
+  for (let i = rows.length - 1; i >= 0; i--) if (excluded(rows[i])) rows.splice(i, 1);
   // No license detected on the repo: the skill is still linked, with a warning instead of a license id.
   for (const r of rows) if (!r.license || r.license === 'NOASSERTION') r.license = 'license not stated';
   // The same skill is often copied into many repos: keep the copy from the most-starred repo.

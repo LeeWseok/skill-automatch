@@ -5,7 +5,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const S = JSON.parse(fs.readFileSync(path.join(__dirname, process.env.SET || 'situations.json'), 'utf8'));
 const tag = process.env.TAG || 'model';
-const PLUGIN = process.env.PLUGIN || '/home/user/room-router';
+const PLUGIN = process.env.PLUGIN || path.join(__dirname, '..', '..');
 
 const cases = [];
 for (const s of S.situations) s.convs.forEach((c, j) => cases.push({ id: `${s.id}.${j}`, sit: s.id, kind: c.ctx.length ? 'multi' : c.lang === 'ko' ? 'ko' : 'other', ...c, want: s.want }));

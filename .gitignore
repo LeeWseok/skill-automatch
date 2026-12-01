@@ -15,3 +15,6 @@ catalog/catalog.json
 catalog/skills.repos.json
 catalog/skills-*.jsonl
 catalog/skills-*.repos.json
+bench/sim/out-*.json
+bench/sim/judge*-cache.json
+bench/sim/log-*.txt

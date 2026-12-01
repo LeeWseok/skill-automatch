@@ -15,7 +15,7 @@ const MIN_SCORE_CATALOG = 9;
 const MAX_SUGGESTIONS_PER_SESSION = 5;
 
 const MAX_SEARCHES_PER_SESSION = 3; // find-skill searches per session before the nudge stops
-const NUDGE = '[skill-automatch] If this message starts a new piece of work, run the skill-automatch:find-skill skill once as your very first step, before reading files or asking questions, even if you can do the work yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
+const NUDGE = '[skill-automatch] If this message starts a new piece of work, your first tool call is the Skill tool with skill-automatch:find-skill, before Read, Glob, Bash or any question, even when the user points you to files, pastes the input, or you could do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work';
 
 // Model mode only needs to know the index is there; find-skill loads it when Claude searches.
 const catalogExists = (root) => fs.existsSync(path.join(root, 'catalog', 'index.json.gz')) || fs.existsSync(path.join(root, 'catalog', 'index.json'));
