@@ -13,6 +13,8 @@ const MIN_HITS = 2; // distinct query terms that must appear in the skill's text
 const MIN_SCORE_CATALOG = 9;
 const MAX_SUGGESTIONS_PER_SESSION = 5;
 
+const NUDGE = '[room-router] If this message starts a new piece of work, run the room-router:find-skill skill once before you start, even if you can do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
+
 let CATALOG;
 function catalog(root) {
   if (CATALOG === undefined) {
@@ -34,9 +36,15 @@ function shortDesc(s, n = 90) {
 function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
   const hints = [];
   const notices = [];
-  const q = queryTerms(prompt);
-  if (q.length < MIN_HITS) return { hints, notices };
   p.cap_seen = p.cap_seen || {};
+  const q = queryTerms(prompt);
+  const modelMode = ctx.cfg.public_mode === 'model';
+  const nudge = () => {
+    // Claude reads the whole conversation, so it decides whether a public skill is worth a search.
+    if (modelMode && ctx.cfg.public_suggestions && catalog(root) && !hints.length) hints.push(NUDGE);
+    return { hints, notices };
+  };
+  if (q.length < MIN_HITS) return nudge();
 
   const installed = listSkills(ctx.cfgDir, ctx.projectDir).filter((s) => !/^room-router:/.test(s.name));
   const installedNames = new Set(installed.map((s) => s.name.split(':').pop().toLowerCase()));
@@ -52,7 +60,7 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
 
   const cat = catalog(root);
   const shown = Object.values(p.cap_seen).filter((v) => v === 'suggested-public').length;
-  if (cat && ctx.cfg.public_suggestions && shown < MAX_SUGGESTIONS_PER_SESSION && !hints.length) {
+  if (cat && ctx.cfg.public_suggestions && !modelMode && shown < MAX_SUGGESTIONS_PER_SESSION && !hints.length) {
     for (const r of search(cat, q, 3)) {
       const [name, repo, file, sha, stars, license, desc] = cat.meta[r.i];
       const key = `pub:${repo}/${file}`;
@@ -66,7 +74,7 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
       break; // one suggestion per prompt
     }
   }
-  return { hints, notices };
+  return nudge();
 }
 
 module.exports = { recommend, MIN_SCORE_CATALOG };
