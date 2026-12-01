@@ -22,7 +22,7 @@ const TASKS_DIR = path.join(__dirname, 'tasks');
 const WL = JSON.parse(fs.readFileSync(path.join(ROOT, 'whitelist.json'), 'utf8'));
 
 function parseArgs(argv) {
-  const a = { yes: false, model: 'haiku', reps: 3, tasks: null, arms: ['off', 'card', 'original'], original: {}, budget: 1.0, seed: 1, claude: 'claude', timeoutS: 600 };
+  const a = { yes: false, model: 'haiku', reps: 3, tasks: null, arms: ['off', 'card', 'original'], original: {}, budget: 1.0, seed: 1, claude: 'claude', timeoutS: 600, keep: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];
@@ -38,6 +38,7 @@ function parseArgs(argv) {
     else if (k === '--seed') a.seed = Number(v());
     else if (k === '--claude') a.claude = v();
     else if (k === '--timeout') a.timeoutS = Number(v());
+    else if (k === '--keep') a.keep = true;
     else throw new Error(`unknown argument ${k}`);
   }
   return a;
@@ -82,7 +83,8 @@ function sh(cmd, args, opts = {}) {
 }
 
 function prepareWorkdir(task, runId) {
-  const work = path.join(__dirname, '.work', runId);
+  // Outside the repo: files inside a --plugin-dir are protected, so edits there are refused.
+  const work = path.join(os.tmpdir(), 'room-router-bench', runId);
   fs.rmSync(work, { recursive: true, force: true });
   fs.mkdirSync(work, { recursive: true });
   const fixture = path.join(task.dir, 'fixture');
@@ -212,8 +214,10 @@ function runOnce(task, arm, rep, args, stamp) {
     pass: check.pass,
     check_note: check.note,
     result_words: out && out.result ? String(out.result).split(/\s+/).filter(Boolean).length : 0,
+    result_head: out && out.result ? String(out.result).slice(0, 600) : '',
+    permission_denials: out && Array.isArray(out.permission_denials) ? out.permission_denials.length : null,
   };
-  fs.rmSync(work, { recursive: true, force: true });
+  if (!args.keep) fs.rmSync(work, { recursive: true, force: true });
   return row;
 }
 
