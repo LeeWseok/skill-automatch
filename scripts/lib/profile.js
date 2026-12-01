@@ -1,6 +1,7 @@
 'use strict';
 // Per-session profile. Stores labels only, never prompt text:
-// { v, category, provisional, prompts, skills, extra, enabled, needs_full, turns_since_full, created_at, updated_at }
+// { v, category, provisional, prompts, skills, extra, enabled, needs_full, turns_since_full,
+//   cap_on, cap_seen: { <intent id>: "used <skill>" | "suggested" }, created_at, updated_at }
 const fs = require('fs');
 const path = require('path');
 const { readJson, writeJsonAtomic, dataDir } = require('./io');
@@ -41,6 +42,8 @@ function create(enabledDefault) {
     enabled: enabledDefault,
     needs_full: false,
     turns_since_full: 0,
+    cap_on: true,
+    cap_seen: {},
     created_at: now,
     updated_at: now,
   };

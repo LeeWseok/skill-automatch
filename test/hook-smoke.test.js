@@ -29,7 +29,7 @@ test('profile stores labels only, never the prompt text', () => {
   const file = path.join(e.CLAUDE_PLUGIN_DATA, 'sessions', 'smoke-1.json');
   const raw = fs.readFileSync(file, 'utf8');
   assert.ok(!raw.includes('cart.js') && !raw.includes('failing'), raw);
-  assert.deepStrictEqual(Object.keys(JSON.parse(raw)).sort(), ['category', 'created_at', 'enabled', 'extra', 'needs_full', 'prompts', 'provisional', 'skills', 'turns_since_full', 'updated_at', 'v']);
+  assert.deepStrictEqual(Object.keys(JSON.parse(raw)).sort(), ['cap_on', 'cap_seen', 'category', 'created_at', 'enabled', 'extra', 'needs_full', 'prompts', 'provisional', 'skills', 'turns_since_full', 'updated_at', 'v']);
 });
 
 test('ambiguous first prompt injects nothing and is re-tried until prompt 3', () => {

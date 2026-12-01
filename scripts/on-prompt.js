@@ -8,8 +8,8 @@ setTimeout(() => process.exit(0), DEADLINE_MS).unref();
     const { readStdin, emitContext } = require('./lib/io');
     const { onPrompt } = require('./lib/hook');
     const raw = await readStdin(2000);
-    const text = onPrompt(JSON.parse(raw));
-    emitContext('UserPromptSubmit', text);
+    const { text, notice } = onPrompt(JSON.parse(raw));
+    emitContext('UserPromptSubmit', text, notice);
   } catch (_) {
     /* fail-open */
   }

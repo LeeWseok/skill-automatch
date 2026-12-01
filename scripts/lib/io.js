@@ -13,6 +13,7 @@ const DEFAULT_CONFIG = {
   match_external: true, // /match may run a locally available `skills find` (never installs)
   external_timeout_ms: 5000,
   profile_ttl_days: 30,
+  capabilities: true, // v2: point to installed capability skills, notify about missing ones
 };
 
 function readStdin(timeoutMs) {
@@ -38,11 +39,13 @@ function readStdin(timeoutMs) {
   });
 }
 
-function emitContext(eventName, text) {
-  if (!text) return;
-  process.stdout.write(
-    JSON.stringify({ hookSpecificOutput: { hookEventName: eventName, additionalContext: text } })
-  );
+// text goes to Claude's context; notice (optional) is shown to the user only, never to Claude.
+function emitContext(eventName, text, notice) {
+  if (!text && !notice) return;
+  const out = {};
+  if (notice) out.systemMessage = notice;
+  if (text) out.hookSpecificOutput = { hookEventName: eventName, additionalContext: text };
+  process.stdout.write(JSON.stringify(out));
 }
 
 function configDir() {

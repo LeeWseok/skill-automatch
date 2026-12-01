@@ -118,4 +118,27 @@ function listSkills(cfgDir = configDir(), projectDir) {
   return out;
 }
 
-module.exports = { listPlugins, detectUpstream, listSkills, parseFrontmatter };
+// Name to invoke an installed skill by, or null. Looks in project and user skill folders, skills
+// synced from claude.ai (invoked as anthropic-skills:<name>), and enabled plugins (<plugin>:<name>).
+function findSkill(names, cfgDir = configDir(), projectDir) {
+  const has = (dir) => fs.existsSync(path.join(dir, 'SKILL.md'));
+  try {
+    for (const n of names) {
+      if (projectDir && has(path.join(projectDir, '.claude', 'skills', n))) return n;
+      if (has(path.join(cfgDir, 'skills', n))) return n;
+    }
+    for (const p of listPlugins(cfgDir, projectDir)) {
+      if (!p.enabled || !p.installPath) continue;
+      for (const n of names) if (has(path.join(p.installPath, 'skills', n))) return `${p.name}:${n}`;
+    }
+    const synced = path.join(cfgDir, 'skills', 'synced');
+    for (const d of fs.existsSync(synced) ? fs.readdirSync(synced) : []) {
+      for (const n of names) if (has(path.join(synced, d, n))) return `anthropic-skills:${n}`;
+    }
+  } catch (_) {
+    /* treat as not installed */
+  }
+  return null;
+}
+
+module.exports = { listPlugins, detectUpstream, listSkills, parseFrontmatter, findSkill };

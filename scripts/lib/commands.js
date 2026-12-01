@@ -48,7 +48,10 @@ function statusLines(p, ctx) {
       `optional: the full original "${up.name}" (${up.license}) is not installed. To install it yourself: ${up.install} (reviewed at commit ${up.sha.slice(0, 12)}; check what you install)`
     );
   }
-  lines.push('commands: /room set <coding|data|research|writing|general>, /room add|remove <skill>, /room off|on, /room reset');
+  const seen = Object.entries(p.cap_seen || {});
+  lines.push(`capability tips: ${p.cap_on === false || !ctx.cfg.capabilities ? 'off' : 'on'}${seen.length ? '' : ' (none needed so far)'}`);
+  for (const [id, what] of seen) lines.push(`task: ${id} - ${what === 'suggested' ? 'matching skill not installed; install tip shown once' : what}`);
+  lines.push('commands: /room set <coding|data|research|writing|general>, /room add|remove <skill>, /room off|on, /room cap on|off, /room reset');
   return lines;
 }
 
@@ -111,6 +114,14 @@ function handleRoom(args, ctx) {
       lines.push(before === p.skills.length + p.extra.length ? `unchanged: ${val || ''} was not active` : `changed: removed ${val}`);
       break;
     }
+    case 'cap':
+      if (val !== 'on' && val !== 'off') {
+        lines.push('error: use /room cap on or /room cap off');
+        break;
+      }
+      p.cap_on = val === 'on';
+      lines.push(`changed: capability skill tips are ${val} for this session`);
+      break;
     case 'reset':
       p = profiles.create(ctx.cfg.enabled_default);
       lines.push('changed: room reset; the next prompts are classified again');

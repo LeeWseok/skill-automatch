@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-01",
+  "note": "Capability skills improve what a task can do or how good the result is. room-router never installs them. Each candidate was read and pinned to a commit; see docs/DESIGN.md section 9.4 for the review criteria.",
+  "intents": {
+    "video-summary": {
+      "label": "YouTube video summary",
+      "skills": ["youtube-transcript"],
+      "candidate": {
+        "name": "youtube-transcript",
+        "repo": "michalparkola/tapestry-skills",
+        "sha": "80e1dc56df74d1cb849ad649c7ead9756e7929bb",
+        "license": "MIT",
+        "install": "git clone https://github.com/michalparkola/tapestry-skills, check out commit 80e1dc5, then copy its youtube-transcript folder into ~/.claude/skills/",
+        "caution": "uses yt-dlp on your computer and may offer to install it; approve that step yourself"
+      }
+    },
+    "slides": {
+      "label": "slides (PowerPoint)",
+      "skills": ["pptx"],
+      "candidate": {
+        "name": "pptx",
+        "repo": "anthropics/skills",
+        "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "license": "Apache-2.0",
+        "install": "claude plugin marketplace add anthropics/skills && claude plugin install document-skills@anthropic-agent-skills",
+        "caution": "runs local Python scripts to build the file"
+      }
+    },
+    "documents": {
+      "label": "Word or PDF documents",
+      "skills": ["docx", "pdf"],
+      "candidate": {
+        "name": "docx, pdf",
+        "repo": "anthropics/skills",
+        "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "license": "Apache-2.0",
+        "install": "claude plugin marketplace add anthropics/skills && claude plugin install document-skills@anthropic-agent-skills",
+        "caution": "runs local Python scripts"
+      }
+    },
+    "spreadsheet": {
+      "label": "Excel spreadsheets",
+      "skills": ["xlsx"],
+      "candidate": {
+        "name": "xlsx",
+        "repo": "anthropics/skills",
+        "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "license": "Apache-2.0",
+        "install": "claude plugin marketplace add anthropics/skills && claude plugin install document-skills@anthropic-agent-skills",
+        "caution": "runs local Python scripts"
+      }
+    },
+    "web-design": {
+      "label": "web page or UI design",
+      "skills": ["frontend-design"],
+      "candidate": {
+        "name": "frontend-design",
+        "repo": "anthropics/skills",
+        "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "license": "Apache-2.0",
+        "install": "claude plugin marketplace add anthropics/skills && claude plugin install example-skills@anthropic-agent-skills",
+        "caution": "text guidance only"
+      }
+    }
+  }
+}
