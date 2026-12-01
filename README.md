@@ -62,7 +62,7 @@ Measured on 2026-12-01 with real Claude Code sessions (sonnet), each in a fresh 
 
 Per kind of work, v0.4 did better than v0.3.3 in 11 of the 38 situations on set E and worse in 1 (sign test p = 0.006); on set D, 16 better and 2 worse (p = 0.001). The four picks the judges rejected were a CV-tailoring skill for a CV rewrite (twice), a skill that uses a Notion MCP server when the user wanted to build one, and a copywriting skill for a newsletter (one judge of two). "Plugin off" finds a fitting skill only when Claude happens to use one it already has. Against it, v0.4 costs about $0.016 more per work conversation (one search, one pick and their output), about 2 cents per additional fitting suggestion; small talk costs the same.
 
-Still weak: turning notes into meeting minutes (0 of 4 runs) and pull request text when there is no repository to read (1 of 4). Claude handles these straight away and does not search first. Scripts, conversation sets and the judge: [bench/sim/](bench/sim/) (`run2.js`, `judge2.js`, `report2.js`, `situations-d.json`, `situations-e.json`).
+Still weak, with at most 1 fitting suggestion in 4 runs (sets D and E together): turning notes into meeting minutes (0 of 4), pull request text when there is no repository to read (1 of 4), reviewing a diff (1 of 4: the English request never searched, the Japanese one did), scraping a careers page into a CSV (1 of 4: same pattern, the Korean shopping-site request worked) and rewriting a CV (1 of 4: two picks were the rejected CV-tailoring skill). Apart from the CV picks, Claude did these tasks straight away without searching first. Scripts, conversation sets and the judge: [bench/sim/](bench/sim/) (`run2.js`, `judge2.js`, `report2.js`, `situations-d.json`, `situations-e.json`).
 
 ## Use it with other agents
 
@@ -101,7 +101,7 @@ skill-automatch also works out what a session is for from its first prompts and 
 
 ## Limits
 
-- Claude sometimes skips the search when a task looks quick to it, such as tidying meeting notes (see above).
+- Claude sometimes skips the search when a task looks quick to it, such as tidying meeting notes, reviewing a short diff or writing a PR description (see above). `/match` still works for those.
 - Suggestions are only as good as the skill's own description. A skill with a vague description is hard to find.
 - The catalog is a snapshot (2026-12-01). New skills appear only after a rebuild.
 - Each search adds one short tool call and its output to the conversation.
