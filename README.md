@@ -30,6 +30,15 @@ To try it without installing: `claude --plugin-dir /path/to/room-router`.
    - installed as a skill: room-router injects one line telling Claude to use that skill;
    - not installed: room-router injects its own short card.
 
+### Capability skills (v2)
+
+Some skills make a task possible or its result better, rather than cheaper: building slides, Word, Excel or PDF files, designing a web page, reading a YouTube video's transcript. On every prompt room-router also looks for these tasks (keyword and URL rules) and checks a small reviewed catalog, `capabilities.json`:
+
+- **The matching skill is installed:** one line for that prompt only tells Claude to load it. This matters most for quality skills that Claude rarely picks on its own (see [Measurement](#measurement)).
+- **It is not installed:** a notice that only you see (Claude never sees it) shows where to get it, its license and the commit it was reviewed at. It appears once per task type per session. room-router never installs anything.
+
+Catalog entries are read by a person before they are added: license, the scripts they run, whether they install programs or send data to outside services, pinned to a commit. Skills that send your data to a paid outside API are left out. Turn the tips off for a session with `/room cap off`.
+
 ### Commands
 
 | Command | What it does |
@@ -38,6 +47,7 @@ To try it without installing: `claude --plugin-dir /path/to/room-router`.
 | `/room set <category>` | Changes the category |
 | `/room add <rule>` / `/room remove <rule>` | Adds or removes a whitelisted rule (at most 2) |
 | `/room off` / `/room on` | Turns room-router off or on for this session |
+| `/room cap off` / `/room cap on` | Turns capability skill tips off or on for this session |
 | `/room reset` | Classifies the session again from the next prompt |
 | `/match [what you need]` | Picks the installed skill that best fits and uses it for this session. If none fits, it offers an external search (`npx skills find`) and shows the results as unverified suggestions. It never installs anything. |
 
@@ -48,7 +58,7 @@ Both commands are handled inside the hook, so they need no permission prompt. Wi
 Optional `config.json` in the plugin data folder (`~/.claude/plugins/data/<plugin id>/`):
 
 ```json
-{ "budget_tokens": 300, "max_skills": 2, "retry_until_prompt": 3, "full_every_n_turns": 0, "enabled_default": true }
+{ "budget_tokens": 300, "max_skills": 2, "retry_until_prompt": 3, "full_every_n_turns": 0, "enabled_default": true, "capabilities": true }
 ```
 
 ## Safety and privacy
@@ -97,6 +107,26 @@ Summed over the four coding, data and research tasks, the `card` arm cost 3% les
 
 Five runs per cell is a small sample and the ranges overlap for several rows; treat single-digit percentages as noise. Full table with ranges: [docs/benchmarks/2026-12-01-sonnet.md](docs/benchmarks/2026-12-01-sonnet.md), raw rows: [docs/benchmarks/2026-12-01-sonnet.jsonl](docs/benchmarks/2026-12-01-sonnet.jsonl).
 
+
+### Capability skills (2026-12-01, sonnet, 5 runs per arm)
+
+`bench/capability.js` builds the same landing page under three arms: `none` (no design skill), `skill` (Anthropic's `frontend-design` installed from `anthropics/skills` at commit `e4bb5d9`), and `router` (the skill plus room-router). A separate sonnet judge compares screenshots in blind pairs with a fixed rubric.
+
+| arm | runs that used the skill | median cost |
+|---|---|---|
+| none | 0/5 | $0.110 |
+| skill (installed only) | 0/5 | $0.128 |
+| router (installed + room-router) | **5/5** | $0.138 |
+
+| pair | judge's picks |
+|---|---|
+| none vs skill | skill 4, none 1 |
+| none vs router | none 3, router 2 |
+| skill vs router | skill 3, router 2 |
+
+What this shows: room-router reliably gets an installed quality skill used (0/5 -> 5/5). It does **not** yet show that using it makes the page look better: the judge preferred the `router` pages in only 2 of 5 pairs against each other arm. The `skill` arm never used the skill, yet beat `none` 4 to 1, which suggests the judge's picks at this sample size are close to noise. A human blind review and more runs are the next step. Slides were not measured this way: in a separate check, Claude used the installed `pptx` skill 9 of 9 times without any hint, so room-router adds little there. YouTube tasks could not be measured in the test environment (no network access to YouTube).
+
+Full results: [docs/benchmarks/2026-12-01-capability-web.md](docs/benchmarks/2026-12-01-capability-web.md).
 
 ## Limits
 
