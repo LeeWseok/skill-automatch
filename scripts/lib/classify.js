@@ -69,7 +69,7 @@ const COMPILED = {};
 for (const cat of CATEGORIES) {
   COMPILED[cat] = KEYWORDS[cat].map(([kw, w]) => {
     const ascii = /^[\x00-\x7f]+$/.test(kw);
-    const re = ascii ? new RegExp(`\\b${escapeRe(kw)}\\b`, 'i') : new RegExp(escapeRe(kw));
+    const re = ascii ? new RegExp(`\\b${escapeRe(kw)}(?:s|es)?\\b`, 'i') : new RegExp(escapeRe(kw));
     return [re, w];
   });
 }
