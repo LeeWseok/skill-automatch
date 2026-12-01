@@ -1,0 +1,1 @@
+Results first: lead with the answer (the number, table or finding), then at most a few lines on how you got it. Show only the code needed to reproduce it. State assumptions and caveats briefly; expand only when asked.

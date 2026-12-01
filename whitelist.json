@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-01",
+  "skills": {
+    "lean-code": {
+      "card": "rules/lean-code.md",
+      "summary": "smallest complete change, no speculative code",
+      "conflicts_with": [],
+      "upstream": {
+        "name": "ponytail",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "license": "MIT",
+        "plugin": "ponytail",
+        "skill": "ponytail",
+        "install": "claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail"
+      }
+    },
+    "results-first": {
+      "card": "rules/results-first.md",
+      "summary": "lead with the result, minimal method text",
+      "conflicts_with": [],
+      "upstream": null
+    },
+    "concise": {
+      "card": "rules/concise.md",
+      "summary": "answer first, no filler, keep every fact",
+      "conflicts_with": ["writing"],
+      "upstream": {
+        "name": "caveman",
+        "repo": "JuliusBrussee/caveman",
+        "sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+        "license": "Apache-2.0",
+        "plugin": "caveman",
+        "skill": "caveman",
+        "install": "claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman"
+      }
+    }
+  },
+  "categories": {
+    "coding": ["lean-code"],
+    "data": ["lean-code", "results-first"],
+    "research": ["concise"],
+    "writing": [],
+    "general": []
+  }
+}
