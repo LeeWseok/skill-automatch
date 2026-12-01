@@ -1,0 +1,7 @@
+{
+  "id": "web-landing",
+  "intent": "web-design",
+  "prompt": "Build a landing page for my small neighborhood coffee shop as a single index.html file (inline CSS, no external images). The shop is called Morning Dew and sells pour-over coffee and pastries.",
+  "output": "index.html",
+  "rubric": "You are a senior visual designer. Judge which landing page looks more professionally designed and less like a generic AI template: clear visual hierarchy, a distinctive and coherent style (typography, color, spacing), polish, and fit for a small coffee shop. Ignore which one has more content."
+}
