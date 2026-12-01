@@ -14,6 +14,7 @@ const DEFAULT_CONFIG = {
   external_timeout_ms: 5000,
   profile_ttl_days: 30,
   capabilities: true, // v2: point to installed capability skills, notify about missing ones
+  public_suggestions: true, // v3: suggest matching public skills from catalog/index.json (user-only notice)
 };
 
 function readStdin(timeoutMs) {

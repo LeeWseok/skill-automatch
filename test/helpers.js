@@ -7,7 +7,10 @@ const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 
 function tmpDir(prefix) {
-  return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  // Data dirs start with public suggestions off so tests do not depend on the shipped catalog.
+  if (prefix === 'rr-data-') fs.writeFileSync(path.join(d, 'config.json'), JSON.stringify({ public_suggestions: false }));
+  return d;
 }
 
 // Runs a hook script the way Claude Code does: JSON on stdin, output on stdout.

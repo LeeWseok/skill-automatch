@@ -8,6 +8,7 @@ const { parseCommand, handleRoom, handleMatch } = require('./commands');
 const { detectIntents } = require('./intents');
 const { findSkill } = require('./installed');
 const { truncateToBudget } = require('./tokens');
+const { recommend } = require('./recommend');
 const fs = require('fs');
 const path = require('path');
 
@@ -21,7 +22,7 @@ function loadCapabilities(root = ROOT) {
 
 // v2: for each capability intent in this prompt, a one-line hint when a matching skill is installed,
 // or a user-only notice (once per session and intent) when it is not. Only intent ids are stored.
-function capabilityFor(prompt, p, ctx) {
+function capabilityFor(prompt, p, ctx, root = ROOT) {
   const hints = [];
   const notices = [];
   if (!ctx.cfg.capabilities || p.cap_on === false || !p.enabled) return { hints, notices };
@@ -41,6 +42,12 @@ function capabilityFor(prompt, p, ctx) {
       );
       p.cap_seen[id] = 'suggested';
     }
+  }
+  // v3: when no reviewed capability fired, match installed skills and the public catalog by keywords.
+  if (!hints.length && !notices.length) {
+    const r = recommend(prompt, p, ctx, root);
+    hints.push(...r.hints);
+    notices.push(...r.notices);
   }
   return { hints, notices };
 }
@@ -85,7 +92,7 @@ function onPrompt(input, opts = {}) {
       p.needs_full = p.skills.length > 0;
     }
   }
-  const cap = isSlash ? { hints: [], notices: [] } : capabilityFor(prompt, p, ctx);
+  const cap = isSlash ? { hints: [], notices: [] } : capabilityFor(prompt, p, ctx, opts.root || ROOT);
   const inj = injectionFor(p, ctx.wl, ctx.cfg, opts.root || ROOT);
   profiles.save(sid, p, ctx.dDir);
   if (Math.random() < 0.02) profiles.cleanup(ctx.cfg.profile_ttl_days, ctx.dDir);

@@ -109,6 +109,12 @@ function listSkills(cfgDir = configDir(), projectDir) {
   const out = [];
   skillsIn(path.join(cfgDir, 'skills'), 'user', out);
   if (projectDir) skillsIn(path.join(projectDir, '.claude', 'skills'), 'project', out);
+  const synced = path.join(cfgDir, 'skills', 'synced');
+  for (const d of fs.existsSync(synced) ? fs.readdirSync(synced) : []) {
+    const before = out.length;
+    skillsIn(path.join(synced, d), 'claude.ai', out);
+    for (let i = before; i < out.length; i++) out[i].name = `anthropic-skills:${out[i].name}`;
+  }
   for (const p of listPlugins(cfgDir, projectDir)) {
     if (!p.enabled || !p.installPath || p.name === 'room-router') continue;
     const before = out.length;
