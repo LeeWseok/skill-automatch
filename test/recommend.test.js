@@ -76,3 +76,14 @@ test('model mode: Claude gets a one-line nudge to search instead of a keyword no
   assert.strictEqual(r.hints.length, 1);
   assert.match(r.hints[0], /room-router:find-skill/);
 });
+
+test('model mode stops nudging after the per-session search cap', () => {
+  const c = ctx();
+  c.cfg.public_mode = 'model';
+  const f = path.join(tmpDir('rr-tr-'), 't.jsonl');
+  const call = { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'node /x/skills/find-skill/find.js "a b"' } }] } };
+  fs.writeFileSync(f, [call, call, call].map((l) => JSON.stringify(l)).join('\n') + '\n');
+  c.transcriptPath = f;
+  const r = recommend('우리 팀 의견이 갈려서 결론을 못 내겠어', { cap_seen: {} }, c, ROOT);
+  assert.strictEqual(r.hints.length, 0);
+});

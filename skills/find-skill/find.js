@@ -19,12 +19,12 @@ function main() {
     .filter((h) => h.hits >= 2)
     .map((h) => ({ ...h, rank: h.score + 1.5 * Math.log10(Math.max(1, ix.meta[h.i][4])) }))
     .sort((a, b) => b.rank - a.rank)
-    .slice(0, 6);
+    .slice(0, 3);
   if (!hits.length) return console.log('no matching public skill');
   for (const h of hits) {
     const [name, repo, file, sha, stars, license, desc] = ix.meta[h.i];
     const dir = path.posix.dirname(file);
-    console.log(`- ${name} | ${repo} (${stars} stars, ${license}) | ${desc}\n  https://github.com/${repo}/tree/${sha}/${dir}`);
+    console.log(`- ${name} (${repo}, ${stars} stars, ${license}): ${desc.length > 110 ? desc.slice(0, 109) + '…' : desc} https://github.com/${repo}/tree/${sha}/${dir}`);
   }
 }
 

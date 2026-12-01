@@ -16,6 +16,7 @@ const DEFAULT_CONFIG = {
   capabilities: true, // v2: point to installed capability skills, notify about missing ones
   public_suggestions: true, // v3: suggest matching public skills from catalog/index.json.gz
   public_mode: 'model', // "model": Claude decides when to search (find-skill); "notice": keyword match, user-only notice
+  max_searches: 3, // model mode: find-skill searches per session before the hook stops suggesting one
 };
 
 function readStdin(timeoutMs) {

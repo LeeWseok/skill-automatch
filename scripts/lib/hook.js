@@ -61,6 +61,7 @@ function context(input, opts = {}) {
     caps: loadCapabilities(opts.root || ROOT),
     cfgDir: opts.configDir || configDir(),
     projectDir: process.env.CLAUDE_PROJECT_DIR || input.cwd || '',
+    transcriptPath: typeof input.transcript_path === 'string' ? input.transcript_path : '',
   };
 }
 

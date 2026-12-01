@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { queryTerms, buildIndex, search, readIndex } = require('./bm25');
 const { listSkills } = require('./installed');
+const { recentContext } = require('./transcript');
 
 const MIN_HITS = 2; // distinct query terms that must appear in the skill's text
 // BM25 scores depend on corpus size, so installed skills (a few dozen) are matched on hits alone, and
@@ -13,6 +14,7 @@ const MIN_HITS = 2; // distinct query terms that must appear in the skill's text
 const MIN_SCORE_CATALOG = 9;
 const MAX_SUGGESTIONS_PER_SESSION = 5;
 
+const MAX_SEARCHES_PER_SESSION = 3; // find-skill searches per session before the nudge stops
 const NUDGE = '[room-router] If this message starts a new piece of work, run the room-router:find-skill skill once before you start, even if you can do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
 
 let CATALOG;
@@ -41,7 +43,11 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
   const modelMode = ctx.cfg.public_mode === 'model';
   const nudge = () => {
     // Claude reads the whole conversation, so it decides whether a public skill is worth a search.
-    if (modelMode && ctx.cfg.public_suggestions && catalog(root) && !hints.length) hints.push(NUDGE);
+    // Searches already made in this session are counted from the transcript; after the cap, no nudge.
+    if (!modelMode || !ctx.cfg.public_suggestions || !catalog(root) || hints.length) return { hints, notices };
+    const done = recentContext(ctx.transcriptPath).searches;
+    p.searches = Math.max(p.searches || 0, done);
+    if (p.searches < (ctx.cfg.max_searches || MAX_SEARCHES_PER_SESSION)) hints.push(NUDGE);
     return { hints, notices };
   };
   if (q.length < MIN_HITS) return nudge();
