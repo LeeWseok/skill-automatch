@@ -17,6 +17,9 @@ const MAX_SUGGESTIONS_PER_SESSION = 5;
 const MAX_SEARCHES_PER_SESSION = 3; // find-skill searches per session before the nudge stops
 const NUDGE = '[skill-automatch] If this message starts a new piece of work, run the skill-automatch:find-skill skill once before you start, even if you can do it yourself. Skip it for small talk, thanks, quick answers and follow-ups on the same work.';
 
+// Model mode only needs to know the index is there; find-skill loads it when Claude searches.
+const catalogExists = (root) => fs.existsSync(path.join(root, 'catalog', 'index.json.gz')) || fs.existsSync(path.join(root, 'catalog', 'index.json'));
+
 let CATALOG;
 function catalog(root) {
   if (CATALOG === undefined) {
@@ -44,7 +47,7 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
   const nudge = () => {
     // Claude reads the whole conversation, so it decides whether a public skill is worth a search.
     // Searches already made in this session are counted from the transcript; after the cap, no nudge.
-    if (!modelMode || !ctx.cfg.public_suggestions || !catalog(root) || hints.length) return { hints, notices };
+    if (!modelMode || !ctx.cfg.public_suggestions || !catalogExists(root) || hints.length) return { hints, notices };
     const done = recentContext(ctx.transcriptPath).searches;
     p.searches = Math.max(p.searches || 0, done);
     if (p.searches < (ctx.cfg.max_searches || MAX_SEARCHES_PER_SESSION)) hints.push(NUDGE);
@@ -52,7 +55,9 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
   };
   if (q.length < MIN_HITS) return nudge();
 
-  const installed = listSkills(ctx.cfgDir, ctx.projectDir).filter((s) => !/^skill-automatch:/.test(s.name));
+  // In model mode Claude already sees the installed skills and judges them with the full conversation;
+  // keyword hints on a few dozen installed skills were too often wrong (e.g. "presentation" -> arena).
+  const installed = modelMode ? [] : listSkills(ctx.cfgDir, ctx.projectDir).filter((s) => !/^skill-automatch:/.test(s.name));
   const installedNames = new Set(installed.map((s) => s.name.split(':').pop().toLowerCase()));
   if (installed.length) {
     const ix = buildIndex(installed.map((s) => ({ fields: [[s.name.replace(/[-_:]/g, ' '), 3], [s.description, 2]] })));
@@ -64,7 +69,7 @@ function recommend(prompt, p, ctx, root, alreadyHinted = new Set()) {
     }
   }
 
-  const cat = catalog(root);
+  const cat = modelMode ? null : catalog(root);
   const shown = Object.values(p.cap_seen).filter((v) => v === 'suggested-public').length;
   if (cat && ctx.cfg.public_suggestions && !modelMode && shown < MAX_SUGGESTIONS_PER_SESSION && !hints.length) {
     for (const r of search(cat, q, 3)) {

@@ -4,7 +4,7 @@
 //   catalog/catalog.json  readable catalog: one entry per skill with its keywords
 //   catalog/index.json.gz compact BM25 index the hook loads (gzipped) (no network at run time)
 //
-//   node tools/catalog/build-index.js [catalog/skills.jsonl]
+//   node tools/catalog/build-index.js [catalog/skills.jsonl ...]
 const fs = require('fs');
 const path = require('path');
 const { terms, buildIndex, writeIndex } = require('../../scripts/lib/bm25');
@@ -12,8 +12,10 @@ const { terms, buildIndex, writeIndex } = require('../../scripts/lib/bm25');
 const DIR = path.join(__dirname, '..', '..', 'catalog');
 
 function main() {
-  const src = process.argv[2] || path.join(DIR, 'skills.jsonl');
-  const rows = fs.readFileSync(src, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const srcs = process.argv.length > 2 ? process.argv.slice(2) : [path.join(DIR, 'skills.jsonl')];
+  const rows = srcs.flatMap((src) => fs.readFileSync(src, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+  // No license detected on the repo: the skill is still linked, with a warning instead of a license id.
+  for (const r of rows) if (!r.license || r.license === 'NOASSERTION') r.license = 'license not stated';
   // The same skill is often copied into many repos: keep the copy from the most-starred repo.
   const best = new Map();
   // Skills under a dot folder (.claude/, .agents/, .cursor/ ...) are usually a project's own tooling

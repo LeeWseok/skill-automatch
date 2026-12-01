@@ -43,8 +43,9 @@ function capabilityFor(prompt, p, ctx, root = ROOT) {
       p.cap_seen[id] = 'suggested';
     }
   }
-  // v3: when no reviewed capability fired, match installed skills and the public catalog by keywords.
-  if (!hints.length && !notices.length) {
+  // v3: unless an installed skill was already pointed to, match the public catalog too. A reviewed
+  // skill that is not installed only gets the user notice, so Claude still searches for alternatives.
+  if (!hints.length) {
     const r = recommend(prompt, p, ctx, root);
     hints.push(...r.hints);
     notices.push(...r.notices);

@@ -164,9 +164,9 @@ function rankSkills(query, skills) {
 
 function handleMatch(args, ctx) {
   const p = ctx.profile || profiles.create(ctx.cfg.enabled_default);
-  const query = args || p.category;
-  const ranked = rankSkills(query, listSkills(ctx.cfgDir, ctx.projectDir));
-  const lines = [`query: ${query}`];
+  const query = args || '';
+  const ranked = query ? rankSkills(query, listSkills(ctx.cfgDir, ctx.projectDir)) : [];
+  const lines = [`query: ${query || '(none: use the conversation)'}`];
   const best = ranked[0];
   // Strong = at least two query terms hit, or the whole query is a single term that hits.
   const strong = best && (best.hits >= 2 || (best.terms === 1 && best.hits === 1));
@@ -179,14 +179,10 @@ function handleMatch(args, ctx) {
     for (const r of ranked.slice(1, 3)) lines.push(`also close: ${r.name} (${r.source})`);
     lines.push('undo: /room remove ' + best.name);
   } else {
-    lines.push('no installed skill matches well enough; nothing was applied');
-    for (const r of ranked.slice(0, 3)) lines.push(`weak match: ${r.name} (${r.source})`);
-    if (ctx.cfg.match_external) {
-      const safe = query.replace(/[^\p{L}\p{N} -]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
-      lines.push(
-        `external search (not run by skill-automatch): offer to run \`npx skills find "${safe}"\` and show results as UNVERIFIED suggestions with their source repo. Never install anything; the user decides.`
-      );
-    }
+    lines.push(query ? 'no installed skill matches the query well enough; nothing was applied' : 'no query given; nothing was applied');
+    lines.push(
+      'catalog search: run the skill-automatch:find-skill skill now. Base its English keywords on what the user is working on in this conversation (and the query, if any). Show the best 1-3 results as unreviewed suggestions with repository, stars and link. If an installed skill in your skill list fits better, say so. Never install anything.'
+    );
   }
   return { profile: p, text: wrap([...lines, ...statusLines(p, ctx)]) };
 }

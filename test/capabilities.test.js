@@ -56,3 +56,11 @@ test('hint and efficiency card together stay within the budget', () => {
   const { estimateTokens } = require('../scripts/lib/tokens');
   assert.ok(estimateTokens(r.ctx) <= 300);
 });
+
+test('missing reviewed skill: user notice and Claude still searches the public catalog', () => {
+  const e = env();
+  fs.writeFileSync(path.join(e.CLAUDE_PLUGIN_DATA, 'config.json'), JSON.stringify({ public_mode: 'model' }));
+  const r = runHook('on-prompt.js', { ...slides, prompt: '애플워치 발전사 발표 자료 만들어줘' }, e);
+  assert.match(r.json.systemMessage, /not installed/);
+  assert.match(r.ctx, /skill-automatch:find-skill/);
+});

@@ -10,8 +10,6 @@ const DEFAULT_CONFIG = {
   retry_until_prompt: 3, // ambiguous rooms are re-classified up to this prompt number
   full_every_n_turns: 0, // 0 = full cards only on first injection and after compaction
   enabled_default: true,
-  match_external: true, // /match may run a locally available `skills find` (never installs)
-  external_timeout_ms: 5000,
   profile_ttl_days: 30,
   capabilities: true, // v2: point to installed capability skills, notify about missing ones
   public_suggestions: true, // v3: suggest matching public skills from catalog/index.json.gz

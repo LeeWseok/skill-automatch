@@ -34,9 +34,9 @@ test('/room set, add, remove and errors', () => {
   assert.match(run('/room reset'), /category: general \(provisional/);
 });
 
-test('/match with nothing installed suggests an external search but runs nothing', () => {
+test('/match with nothing installed asks Claude to search the catalog and runs nothing', () => {
   const r = runHook('on-prompt.js', { ...fixture('user-prompt-hello.json'), prompt: '/match pdf forms; rm -rf ~' }, env());
   assert.match(r.ctx, /nothing was applied/);
-  assert.match(r.ctx, /npx skills find "pdf forms rm -rf"/);
-  assert.match(r.ctx, /UNVERIFIED/);
+  assert.match(r.ctx, /catalog search: run the skill-automatch:find-skill skill/);
+  assert.match(r.ctx, /unreviewed suggestions/);
 });

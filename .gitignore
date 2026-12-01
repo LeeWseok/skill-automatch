@@ -13,3 +13,5 @@ catalog/*.discovered.json
 catalog/skills.jsonl
 catalog/catalog.json
 catalog/skills.repos.json
+catalog/skills-*.jsonl
+catalog/skills-*.repos.json

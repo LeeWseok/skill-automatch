@@ -2,7 +2,8 @@
 'use strict';
 // Maintainer tool (never run by the hooks): builds catalog/skills.jsonl from public GitHub repos.
 //   1. discover repos with the GitHub search API (via the `gh` CLI), split by star ranges
-//   2. keep repos that are not forks/archived, have a license and were pushed in the last 12 months
+//   2. keep repos that are not forks/archived and were pushed in the last 12 months. Repos without a
+//      detected license are kept too (they are only linked, never copied); --license limits that.
 //   3. partial clone each repo (no blobs), list SKILL.md files, check out only those files
 //   4. record name, description, path, repo, pinned commit, stars, license
 // SKILL.md files are untrusted text: they are parsed as data and never executed.
@@ -18,7 +19,7 @@ const QUERIES = ['topic:agent-skills', 'topic:claude-skills', 'topic:claude-code
 const BANDS = [[5000, null], [2000, 4999], [1000, 1999], [500, 999], [300, 499], [200, 299], [150, 199], [100, 149], [50, 99]];
 
 function parseArgs(argv) {
-  const a = { minStars: 500, maxRepos: Infinity, out: path.join(__dirname, '..', '..', 'catalog', 'skills.jsonl'), months: 12, concurrency: 6, maxSkillsPerRepo: 300 };
+  const a = { minStars: 500, maxRepos: Infinity, out: path.join(__dirname, '..', '..', 'catalog', 'skills.jsonl'), months: 12, concurrency: 6, maxSkillsPerRepo: 300, license: 'any' };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];
@@ -27,6 +28,7 @@ function parseArgs(argv) {
     else if (k === '--out') a.out = path.resolve(v());
     else if (k === '--months') a.months = Number(v());
     else if (k === '--concurrency') a.concurrency = Number(v());
+    else if (k === '--license') a.license = v(); // any | required | missing
     else throw new Error(`unknown argument ${k}`);
   }
   return a;
@@ -80,7 +82,10 @@ async function discover(a) {
 
 function keep(r, a) {
   const cutoff = Date.now() - a.months * 30 * 86400000;
-  return r.license && r.license !== 'NOASSERTION' && Date.parse(r.pushed_at) >= cutoff;
+  const licensed = !!r.license && r.license !== 'NOASSERTION';
+  if (a.license === 'required' && !licensed) return false;
+  if (a.license === 'missing' && licensed) return false;
+  return Date.parse(r.pushed_at) >= cutoff;
 }
 
 function run(cmd, args, opts = {}) {
@@ -149,7 +154,7 @@ async function main() {
     fs.writeFileSync(cache, JSON.stringify({ min_stars: a.minStars, at: new Date().toISOString(), repos: found }));
   }
   const repos = found.filter((r) => keep(r, a)).sort((x, y) => y.stars - x.stars).slice(0, a.maxRepos);
-  process.stderr.write(`${found.length} repos found, ${repos.length} kept (license, pushed in ${a.months} months)\n`);
+  process.stderr.write(`${found.length} repos found, ${repos.length} kept (license: ${a.license}, pushed in ${a.months} months)\n`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-crawl-'));
   fs.mkdirSync(path.dirname(a.out), { recursive: true });
   // Resume: repos already in the partial output are skipped.
