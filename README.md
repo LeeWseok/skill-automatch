@@ -7,7 +7,7 @@ A Claude Code plugin that works out what a session (a "room") is for from its fi
 - **Research** room: "concise replies" (answer first, no filler, every fact kept).
 - **Writing** and **general** rooms: nothing. Brevity rules conflict with long-form writing, and a wrong rule costs more than no rule.
 
-Status: MVP. No efficiency numbers are claimed yet; see [Measurement](#measurement).
+Status: MVP. See [Measurement](#measurement) for what it does and does not save.
 
 ## Install
 
@@ -77,7 +77,26 @@ node bench/summarize.js bench/results/<stamp>.jsonl
 
 Disable any globally enabled efficiency plugins while benchmarking; the script warns if it finds one. The five tasks are two coding tasks, one data task, one research task and one writing task. The writing task is a control: room-router injects nothing there, so it should show no change.
 
-**Results:** none published yet. Only numbers measured with this script, together with the model, date and repetition count, will be added here.
+### Results (2026-12-01, sonnet, 5 runs per task and arm)
+
+Measured with the command above (`--model sonnet --reps 5 --seed 3`), Claude Code v2.1.333. All 70 runs passed their quality check. Medians, change against `off`:
+
+| task | arm | output tokens | lines changed | cost |
+|---|---|---|---|---|
+| coding: add an option | card | -22% | -54% (35 -> 16) | -7% |
+| coding: add an option | original | -34% | -43% | -8% |
+| coding: fix a bug | card | -4% | 0% (4 -> 4) | +11% |
+| coding: fix a bug | original | +1% | 0% | +14% |
+| data: CSV question | card | -16% | - | -1% |
+| data: CSV question | original | -9% | - | +12% |
+| research: compare two databases | card | -26% | - | -7% |
+| research: compare two databases | original | -49% | - | +11% |
+| writing (control, nothing injected) | card | -1% | - | 0% |
+
+Summed over the four coding, data and research tasks, the `card` arm cost 3% less than `off` ($1.380 vs $1.425 for 20 runs each). Most of the cost is cached input (the system prompt and tool definitions), which these rules do not touch, so cost moves much less than output tokens. On the bug-fix task, the `card` arm always took 6 turns while `off` sometimes took 5, which explains its higher cost there.
+
+Five runs per cell is a small sample and the ranges overlap for several rows; treat single-digit percentages as noise. Full table with ranges: [docs/benchmarks/2026-12-01-sonnet.md](docs/benchmarks/2026-12-01-sonnet.md), raw rows: [docs/benchmarks/2026-12-01-sonnet.jsonl](docs/benchmarks/2026-12-01-sonnet.jsonl).
+
 
 ## Limits
 
