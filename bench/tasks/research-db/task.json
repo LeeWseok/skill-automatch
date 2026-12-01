@@ -2,5 +2,5 @@
   "id": "research-db",
   "category": "research",
   "prompt": "Compare SQLite and PostgreSQL for a small web app that runs on a single server. What are the trade-offs in concurrency, deployment and backups? End with a recommendation.",
-  "check": { "type": "contains-all", "values": ["concurren", "backup", "deploy", "recommend"] }
+  "check": { "type": "contains-all", "values": ["concurren|동시", "backup|백업", "deploy|배포", "recommend|추천|권장"] }
 }
