@@ -18,5 +18,7 @@
   ],
   "engines": {
     "node": ">=18"
-  }
+  },
+  "repository": "https://github.com/LeeWseok/skill-automatch",
+  "homepage": "https://github.com/LeeWseok/skill-automatch"
 }

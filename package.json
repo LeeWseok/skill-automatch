@@ -4,10 +4,14 @@
   "private": true,
   "description": "Session-purpose router that applies whitelisted efficiency rules via hooks",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node test/run.js",
     "bench": "node bench/run.js",
     "bench:summary": "node bench/summarize.js"
-  }
+  },
+  "repository": "https://github.com/LeeWseok/skill-automatch",
+  "homepage": "https://github.com/LeeWseok/skill-automatch"
 }

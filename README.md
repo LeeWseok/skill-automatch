@@ -21,7 +21,7 @@ There are tens of thousands of agent skills on GitHub (slide builders, code revi
 Requires Claude Code and Node.js 18 or newer on `PATH` (macOS, Linux or Windows).
 
 ```sh
-claude plugin marketplace add <owner>/skill-automatch
+claude plugin marketplace add LeeWseok/skill-automatch
 claude plugin install skill-automatch@skill-automatch
 ```
 

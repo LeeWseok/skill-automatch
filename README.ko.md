@@ -21,7 +21,7 @@ GitHub에는 슬라이드 제작, 코드 리뷰, TDD, MCP 서버 제작, 계약�
 Claude Code와 Node.js 18 이상이 필요합니다(macOS, Linux, Windows).
 
 ```sh
-claude plugin marketplace add <owner>/skill-automatch
+claude plugin marketplace add LeeWseok/skill-automatch
 claude plugin install skill-automatch@skill-automatch
 ```
 
