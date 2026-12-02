@@ -5,7 +5,7 @@ allowed-tools: Bash(node:*)
 ---
 If a skill you already have (in your skill list) clearly fits, use it instead and skip the search.
 
-Otherwise search skill-automatch's offline catalog (no network) right away, before you look for files or ask the user anything, even if you will need files or more details from the user first. Use 3 to 6 English keywords for the kind of work and its output, based on the whole conversation, not the subject matter: "debugging root cause" rather than "payment page blank screen", "literature review research papers" rather than "sleep and memory studies".
+Otherwise search skill-automatch's offline catalog (no network) right away, before you look for files or ask the user anything, even if you will need files or more details from the user first. Use 3 to 6 English keywords for the kind of work and its output, based on the whole conversation, not the subject matter: "debugging root cause" rather than "payment page blank screen", "literature review research papers" rather than "sleep and memory studies". Name what the user wants done, not the file type it arrives in: fitting a portfolio PDF to a job posting is "tailor portfolio to job description", not "presentation deck".
 
 ```sh
 node "<this skill's base directory>/find.js" "<english keywords>"

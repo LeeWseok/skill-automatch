@@ -63,6 +63,21 @@ test('stop: picks and pick hints do not count as searches for the nudge cap', ()
   assert.strictEqual(recentContext(tr).searches, 1);
 });
 
+test('stop: a large file read after the search (a PDF) does not hide the pick', () => {
+  const big = 'x'.repeat(3 * 1024 * 1024);
+  const entries = [user('review portfolio.pdf against the job posting'), toolUse('t1', 'Bash', { command: SEARCH }), toolResult('t1', RESULT),
+    toolUse('t2', 'Bash', { command: `node "${F}" --pick 2 --lang ko` }), toolResult('t2', 'Noted.'),
+    toolUse('t3', 'Read', { file_path: 'portfolio.pdf' }), toolResult('t3', big), toolResult('t3', big), say('Here is the review.')];
+  assert.match(stop(entries).json.systemMessage, /meeting-minutes \(c\/d, ★41,723\)/);
+});
+
+test('stop: Windows paths to find.js are recognised', () => {
+  const W = 'C:\\Users\\a\\.claude\\plugins\\skill-automatch\\skills\\find-skill\\find.js';
+  const entries = [user('turn notes.txt into minutes'), toolUse('t1', 'Bash', { command: `node "${W}" "meeting minutes"` }), toolResult('t1', RESULT.replace(F, W)),
+    toolUse('t2', 'Bash', { command: `node "${W}" --pick 1 --lang en` }), toolResult('t2', 'Noted.'), say('Done.')];
+  assert.match(stop(entries).json.systemMessage, /meeting-notes/);
+});
+
 test('stop: broken input exits 0 silently', () => {
   const r = runHook('on-stop.js', 'not json');
   assert.strictEqual(r.status, 0);
