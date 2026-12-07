@@ -12,6 +12,7 @@
     "bench": "node bench/run.js",
     "bench:summary": "node bench/summarize.js"
   },
+  "author": "LeeWseok (https://github.com/LeeWseok)",
   "repository": "https://github.com/LeeWseok/skill-automatch",
   "homepage": "https://github.com/LeeWseok/skill-automatch"
 }
